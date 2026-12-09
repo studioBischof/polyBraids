@@ -272,7 +272,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout MacroSixAudioProcessor::crea
 
     layout.add(std::make_unique<juce::AudioParameterChoice>(
         juce::ParameterID{"oscTrigger", 1}, "Oscillator Phase",
-        juce::StringArray{"Retrigger", "Free"}, 0));
+        juce::StringArray{"Free", "Retrigger"}, 0));
 
     layout.add(std::make_unique<juce::AudioParameterChoice>(
         juce::ParameterID{"envMode", 1}, "Envelope Mode",
@@ -458,7 +458,7 @@ void MacroSixAudioProcessor::startNote(int midiNote, float velocity)
     const bool retriggerSteal =
         (int)apvts.getRawParameterValue("stealMode")->load() == 1;
     const bool freeRun =
-        (int)apvts.getRawParameterValue("oscTrigger")->load() == 1;
+        (int)apvts.getRawParameterValue("oscTrigger")->load() == 0;
 
     if (nextVoice >= voiceCount)
         nextVoice = 0;
@@ -617,7 +617,7 @@ void MacroSixAudioProcessor::startVoiceNow(Voice& v, int midiNote, float velocit
     const int pitch = juce::jlimit(0, 16383, (int)std::lround(midiNote * 128.0));
     v.osc.set_pitch((int16_t)pitch);
 
-    if ((int)apvts.getRawParameterValue("oscTrigger")->load() == 0)
+    if ((int)apvts.getRawParameterValue("oscTrigger")->load() == 1)
         v.osc.Strike();
 
     v.env.reset();
@@ -1754,6 +1754,7 @@ void MacroSixAudioProcessor::getStateInformation(juce::MemoryBlock& destData)
     apvts.state.setProperty("ladderOrder", 2, nullptr);
     apvts.state.setProperty("lfoShapeOrder", 2, nullptr);
     apvts.state.setProperty("envModeOrder", 3, nullptr);
+    apvts.state.setProperty("oscTriggerOrder", 2, nullptr);
 
     if (auto xml = apvts.state.createXml())
         copyXmlToBinary(*xml, destData);
@@ -1837,6 +1838,17 @@ void MacroSixAudioProcessor::loadState(const juce::ValueTree& state)
                 param->convertTo0to1((float)sharedMode));
     }
 
+    // Older states listed the oscillator phase as Retrigger, Free.
+    if ((int)state.getProperty("oscTriggerOrder", 0) != 2)
+    {
+        const int oldIndex =
+            juce::jlimit(0, 1, (int)apvts.getRawParameterValue("oscTrigger")->load());
+
+        if (auto* param = apvts.getParameter("oscTrigger"))
+            param->setValueNotifyingHost(
+                param->convertTo0to1((float)(oldIndex == 0 ? 1 : 0)));
+    }
+
     if (legacyLadderOrder)
     {
         static constexpr int legacyToNew[6] = { 3, 0, 4, 1, 5, 2 };
@@ -1862,6 +1874,7 @@ void MacroSixAudioProcessor::loadState(const juce::ValueTree& state)
     apvts.state.setProperty("ladderOrder", 2, nullptr);
     apvts.state.setProperty("lfoShapeOrder", 2, nullptr);
     apvts.state.setProperty("envModeOrder", 3, nullptr);
+    apvts.state.setProperty("oscTriggerOrder", 2, nullptr);
 }
 
 void MacroSixAudioProcessor::setStateInformation(const void* data, int sizeInBytes)

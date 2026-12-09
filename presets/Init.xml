@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<PARAMETERS ladderOrder="2" lfoShapeOrder="2" preset="Init.xml" harmonicsOrder="2"
+<PARAMETERS oscTriggerOrder="2" ladderOrder="2" lfoShapeOrder="2" preset="Init.xml" harmonicsOrder="2"
             timbreOrder="2" envModeOrder="3">
   <PARAM id="ampAttack" value="0.179999977350235"/>
   <PARAM id="ampDecay" value="1.025562286376953"/>

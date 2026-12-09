@@ -33,6 +33,11 @@ if (MSVC)
     target_compile_options(braids_dsp PRIVATE /W0 /bigobj)
 endif()
 
+file(GLOB MACROSIX_PRESET_FILES RELATIVE ${CMAKE_CURRENT_SOURCE_DIR} "presets/*.xml")
+if (MACROSIX_PRESET_FILES)
+    juce_add_binary_data(MacroSixPresets SOURCES ${MACROSIX_PRESET_FILES})
+endif()
+
 juce_add_plugin(MacroSix
     COMPANY_NAME "studioBischof"
     PRODUCT_NAME "polyBraids"
@@ -73,6 +78,7 @@ target_compile_definitions(MacroSix PRIVATE
 )
 
 target_link_libraries(MacroSix PRIVATE
+    MacroSixPresets
     braids_dsp
     juce::juce_audio_utils
     juce::juce_dsp
@@ -109,6 +115,7 @@ target_compile_definitions(MacroSixRender PRIVATE
 )
 
 target_link_libraries(MacroSixRender PRIVATE
+    MacroSixPresets
     braids_dsp
     juce::juce_audio_utils
     juce::juce_dsp

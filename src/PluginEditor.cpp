@@ -651,10 +651,10 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
     setupDescription(timbreDescription);
     setupDescription(colorDescription);
 
-    // TIMBRE / COLOR / NOISE are plain headings above their sliders in the new
-    // grid; the model text above the model row carries the description.
-    timbreDescription.setVisible(false);
-    colorDescription.setVisible(false);
+    // Timbre/colour carry a short model-dependent description line under the
+    // heading.
+    timbreDescription.setFont(juce::Font(juce::FontOptions(10.0f)));
+    colorDescription.setFont(juce::Font(juce::FontOptions(10.0f)));
 
     auto scopeComponent = std::make_unique<ScopeComponent>(processor);
     scopeComponent->setFramed(true);
@@ -1264,8 +1264,8 @@ void MacroSixEditor::resized()
                                  presetSaveAsWidth, 28);
 
     // ---- TOS grid: five columns, every frame runs down to y = 682 ----
-    macroOscFrame.setBounds(18, 64, 224, 340);
-    scopeFrame.setBounds(18, 420, 224, 262);
+    macroOscFrame.setBounds(18, 64, 224, 376);
+    scopeFrame.setBounds(18, 456, 224, 226);
     filterFrame.setBounds(258, 64, 224, 268);
     filterModsFrame.setBounds(258, 348, 224, 334);
     filterEnvFrame.setBounds(498, 64, 224, 300);
@@ -1282,31 +1282,33 @@ void MacroSixEditor::resized()
 
     prevModelButton.setBounds(168, 90, 28, 28);
     nextModelButton.setBounds(198, 90, 28, 28);
-    modelDescription.setBounds(26, 122, 208, 36);
+    modelDescription.setBounds(26, 122, 208, 34);
 
-    timbreTitle.setBounds(26, 162, 208, 12);
+    timbreTitle.setBounds(26, 164, 208, 12);
+    timbreDescription.setBounds(26, 178, 208, 13);
 
     if (columns[0].size() > 3)
-        columns[0][3]->setBounds(26, 178, 208, 28);     // timbre
+        columns[0][3]->setBounds(26, 194, 208, 28);     // timbre
 
-    colorTitle.setBounds(26, 210, 208, 12);
+    colorTitle.setBounds(26, 230, 208, 12);
+    colorDescription.setBounds(26, 244, 208, 13);
 
     if (columns[0].size() > 4)
-        columns[0][4]->setBounds(26, 226, 208, 28);     // colour
+        columns[0][4]->setBounds(26, 260, 208, 28);     // colour
 
     if (columns[0].size() > 5)
-        columns[0][5]->setBounds(26, 258, 208, 42);     // noise (with caption)
+        columns[0][5]->setBounds(26, 296, 208, 42);     // noise (with caption)
 
-    tuningLabel.setBounds(26, 306, 208, 12);
+    tuningLabel.setBounds(26, 344, 208, 12);
 
     if (columns[0].size() > 2)
     {
-        columns[0][1]->setBounds(26, 322, 104, 64);     // coarse
-        columns[0][2]->setBounds(130, 322, 104, 64);    // fine
+        columns[0][1]->setBounds(26, 358, 104, 64);     // coarse
+        columns[0][2]->setBounds(130, 358, 104, 64);    // fine
     }
 
     if (scope != nullptr)
-        scope->setBounds(26, 438, 208, 236);
+        scope->setBounds(26, 474, 208, 200);
 
     // ---- Column 2: filter ----
     if (columns[1].size() > 0)

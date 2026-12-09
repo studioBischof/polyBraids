@@ -653,8 +653,8 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
 
     // Timbre/colour carry a short model-dependent description line under the
     // heading.
-    timbreDescription.setFont(juce::Font(juce::FontOptions(10.0f)));
-    colorDescription.setFont(juce::Font(juce::FontOptions(10.0f)));
+    timbreDescription.setFont(juce::Font(juce::FontOptions(13.0f)));
+    colorDescription.setFont(juce::Font(juce::FontOptions(13.0f)));
 
     auto scopeComponent = std::make_unique<ScopeComponent>(processor);
     scopeComponent->setFramed(true);
@@ -1285,26 +1285,26 @@ void MacroSixEditor::resized()
     modelDescription.setBounds(26, 122, 208, 34);
 
     timbreTitle.setBounds(26, 164, 208, 12);
-    timbreDescription.setBounds(26, 178, 208, 13);
+    timbreDescription.setBounds(26, 178, 208, 16);
 
     if (columns[0].size() > 3)
-        columns[0][3]->setBounds(26, 194, 208, 28);     // timbre
+        columns[0][3]->setBounds(26, 198, 208, 28);     // timbre
 
-    colorTitle.setBounds(26, 230, 208, 12);
-    colorDescription.setBounds(26, 244, 208, 13);
+    colorTitle.setBounds(26, 234, 208, 12);
+    colorDescription.setBounds(26, 248, 208, 16);
 
     if (columns[0].size() > 4)
-        columns[0][4]->setBounds(26, 260, 208, 28);     // colour
+        columns[0][4]->setBounds(26, 268, 208, 28);     // colour
 
     if (columns[0].size() > 5)
-        columns[0][5]->setBounds(26, 296, 208, 42);     // noise (with caption)
+        columns[0][5]->setBounds(26, 304, 208, 42);     // noise (with caption)
 
-    tuningLabel.setBounds(26, 344, 208, 12);
+    tuningLabel.setBounds(26, 352, 208, 12);
 
     if (columns[0].size() > 2)
     {
-        columns[0][1]->setBounds(26, 358, 104, 64);     // coarse
-        columns[0][2]->setBounds(130, 358, 104, 64);    // fine
+        columns[0][1]->setBounds(26, 366, 104, 64);     // coarse
+        columns[0][2]->setBounds(130, 366, 104, 64);    // fine
     }
 
     if (scope != nullptr)

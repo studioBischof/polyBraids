@@ -368,6 +368,8 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
     auto masterControl =
         std::make_unique<MacroSixKnob>(processor.apvts, "gain", "Master");
     masterControl->setLabelVisible(false);
+    // The dB value appears centred underneath, like the other controls.
+    masterControl->setValueBelow(true);
     masterControl->onDragText = [this](const juce::String& valueText)
     {
         masterTitle.setText(valueText.isEmpty() ? juce::String("MASTER")
@@ -1089,77 +1091,66 @@ void MacroSixEditor::showSavePresetDialog()
                              ? selected.getFileNameWithoutExtension() + " Copy"
                              : juce::String("Preset");
 
-    auto* alert = new juce::AlertWindow("Save Preset", "Name for the preset:",
-                                        juce::MessageBoxIconType::NoIcon, this);
-    alert->addTextEditor("name", initial, "Preset name");
-    alert->addButton("Save", 1, juce::KeyPress(juce::KeyPress::returnKey));
-    alert->addButton("Cancel", 0, juce::KeyPress(juce::KeyPress::escapeKey));
+    showPresetDialog("Save Preset as:", {}, initial, "Save",
+                     [this](const juce::String& raw)
+                     {
+                         auto name = raw.trim();
 
-    // The text editor keeps keyboard focus, so Return/Escape are handled
-    // there first; wire them directly to the dialog result.
-    if (auto* nameEditor = alert->getTextEditor("name"))
-    {
-        nameEditor->onReturnKey = [alert] { alert->exitModalState(1); };
-        nameEditor->onEscapeKey = [alert] { alert->exitModalState(0); };
-    }
+                         for (auto c : { '\\', '/', ':', '*', '?', '"', '<', '>', '|' })
+                             name = name.replaceCharacter(c, '_');
 
-    juce::Component::SafePointer<MacroSixEditor> safeThis(this);
+                         name = name.trimCharactersAtStart(".").substring(0, 96).trim();
 
-    alert->enterModalState(
-        true,
-        juce::ModalCallbackFunction::create([safeThis, alert](int result)
-        {
-            if (result != 1 || safeThis == nullptr)
-                return;
+                         if (name.isEmpty())
+                             return;
 
-            auto name = alert->getTextEditorContents("name").trim();
+                         const auto file = presetDirectory().getChildFile(name + ".xml");
 
-            for (auto c : { '\\', '/', ':', '*', '?', '"', '<', '>', '|' })
-                name = name.replaceCharacter(c, '_');
-
-            name = name.trimCharactersAtStart(".").substring(0, 96).trim();
-
-            if (name.isEmpty())
-                return;
-
-            const auto file = safeThis->presetDirectory()
-                                  .getChildFile(name + ".xml");
-
-            if (file.existsAsFile())
-            {
-                juce::MessageManager::callAsync([safeThis, file]
-                {
-                    if (safeThis != nullptr)
-                        safeThis->confirmOverwrite(file);
-                });
-            }
-            else
-            {
-                safeThis->writePreset(file);
-            }
-        }),
-        true);
+                         if (file.existsAsFile())
+                             confirmOverwrite(file);
+                         else
+                             writePreset(file);
+                     });
 }
 
 void MacroSixEditor::confirmOverwrite(const juce::File& file)
 {
-    auto* alert = new juce::AlertWindow(
-        "Overwrite Preset",
-        "Overwrite \"" + file.getFileNameWithoutExtension() + "\"?",
-        juce::MessageBoxIconType::QuestionIcon, this);
-    alert->addButton("Overwrite", 1, juce::KeyPress(juce::KeyPress::returnKey));
-    alert->addButton("Cancel", 0, juce::KeyPress(juce::KeyPress::escapeKey));
+    showPresetDialog("Overwrite \"" + file.getFileNameWithoutExtension() + "\"?",
+                     {}, {}, "Overwrite",
+                     [this, file](const juce::String&) { writePreset(file); });
+}
 
-    juce::Component::SafePointer<MacroSixEditor> safeThis(this);
+void MacroSixEditor::showPresetDialog(const juce::String& title,
+                                      const juce::String& message,
+                                      const juce::String& initialName,
+                                      const juce::String& acceptText,
+                                      std::function<void(const juce::String&)> onAccept)
+{
+    if (presetDialog == nullptr)
+    {
+        presetDialog = std::make_unique<PresetNameDialog>();
+        addChildComponent(*presetDialog);
+    }
 
-    alert->enterModalState(
-        true,
-        juce::ModalCallbackFunction::create([safeThis, file](int result)
-        {
-            if (result == 1 && safeThis != nullptr)
-                safeThis->writePreset(file);
-        }),
-        true);
+    presetDialog->configure(title, message, initialName, acceptText);
+    presetDialog->onCancel = [this]
+    {
+        if (presetDialog != nullptr)
+            presetDialog->setVisible(false);
+    };
+    presetDialog->onAccept = [this, onAccept](const juce::String& value)
+    {
+        if (presetDialog != nullptr)
+            presetDialog->setVisible(false);
+
+        if (onAccept != nullptr)
+            onAccept(value);
+    };
+
+    presetDialog->setBounds(getLocalBounds());
+    presetDialog->setVisible(true);
+    presetDialog->toFront(true);
+    presetDialog->focusFirstControl();
 }
 
 void MacroSixEditor::timerCallback()
@@ -1336,6 +1327,9 @@ void MacroSixEditor::resized()
     if (settingsOverlay != nullptr)
         settingsOverlay->setBounds(getLocalBounds());
 
+    if (presetDialog != nullptr)
+        presetDialog->setBounds(getLocalBounds());
+
     if (modelChoice != nullptr)
         modelChoice->setPopupScale(scale);
 
@@ -1346,7 +1340,7 @@ void MacroSixEditor::resized()
     masterTitle.setVisible(false);
 
     if (masterVolume != nullptr)
-        masterVolume->setBounds(1180 - 268, 10, 196, 28);
+        masterVolume->setBounds(1180 - 268, 6, 196, 46);
     fullscreenButton.setBounds(1180 - 324, 10, 48, 28);
 
     // The meter belongs to the master slider, so it sits right next to it.
@@ -1409,7 +1403,7 @@ void MacroSixEditor::resized()
 
 
     if (filterModsSection != nullptr)
-        filterModsSection->layout({ 258, 348, 224, filterModsSection->getSpec().height });
+        filterModsSection->layout({ 258, 316, 224, filterModsSection->getSpec().height });
 
     // ---- Column 3: envelopes (ui/filterEnv.json + ui/ampEnv.json) ----
     if (filterEnvSection != nullptr)

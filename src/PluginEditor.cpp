@@ -1388,7 +1388,6 @@ void MacroSixEditor::resized()
                                  presetSaveAsWidth, 28);
 
     // ---- TOS grid: five columns, every frame runs down to y = 682 ----
-    lfoFrame.setBounds(738, 64, 224, 320);
     voiceHoldFrame.setBounds(978, 344, 184, 84);
     ampFrame.setBounds(978, 444, 184, 238);
 

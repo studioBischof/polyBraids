@@ -224,6 +224,9 @@ Verhalten:
 | `spaceAfterSectionTitle` | Abstand zwischen Titel und erstem Element |
 | `children` | Liste der Knoten |
 
+Die Position einer Sektion im Fenster (Spalte und y-Wert) legt der Code fest;
+aus der Datei kommen Hoehe, Titel und der Inhalt.
+
 ### Knoten
 
 | `type` | Felder | Bedeutung |

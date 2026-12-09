@@ -587,8 +587,8 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
     auto setupMiniHeader = [this](juce::Label& label, const juce::String& labelText)
     {
         label.setText(labelText, juce::dontSendNotification);
-        label.setFont(juce::Font(juce::FontOptions(9.0f, juce::Font::bold)));
-        label.setColour(juce::Label::textColourId, dimText);
+        label.setFont(juce::Font(juce::FontOptions(11.0f, juce::Font::bold)));
+        label.setColour(juce::Label::textColourId, accent);
         label.setJustificationType(juce::Justification::centredLeft);
         content.addAndMakeVisible(label);
     };
@@ -616,8 +616,8 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
     auto setupDimCaption = [this](juce::Label& label, const juce::String& caption)
     {
         label.setText(caption, juce::dontSendNotification);
-        label.setFont(juce::Font(juce::FontOptions(9.0f, juce::Font::bold)));
-        label.setColour(juce::Label::textColourId, dimText);
+        label.setFont(juce::Font(juce::FontOptions(11.0f, juce::Font::bold)));
+        label.setColour(juce::Label::textColourId, accent);
         label.setJustificationType(juce::Justification::centredLeft);
         content.addAndMakeVisible(label);
     };
@@ -756,11 +756,11 @@ void MacroSixEditor::applyTheme()
     timbreTitle.setColour(juce::Label::textColourId, accent);
     colorTitle.setColour(juce::Label::textColourId, accent);
     masterTitle.setColour(juce::Label::textColourId, accent);
-    stealModeCaption.setColour(juce::Label::textColourId, dimText);
-    voicePhaseCaption.setColour(juce::Label::textColourId, dimText);
-    modSourceHeader.setColour(juce::Label::textColourId, dimText);
-    modDestHeader.setColour(juce::Label::textColourId, dimText);
-    modAmountHeader.setColour(juce::Label::textColourId, dimText);
+    stealModeCaption.setColour(juce::Label::textColourId, accent);
+    voicePhaseCaption.setColour(juce::Label::textColourId, accent);
+    modSourceHeader.setColour(juce::Label::textColourId, accent);
+    modDestHeader.setColour(juce::Label::textColourId, accent);
+    modAmountHeader.setColour(juce::Label::textColourId, accent);
 
     presetBox.setColour(juce::ComboBox::textColourId, text);
     presetBox.setTextWhenNothingSelected(presetFiles.empty() ? "No presets" : "Presets");
@@ -1371,9 +1371,9 @@ void MacroSixEditor::resized()
     if (lfoDivisionKnob != nullptr)
         lfoDivisionKnob->setBounds(746, 196, 104, 64);
 
-    modSourceHeader.setBounds(750, 426, 60, 12);
-    modDestHeader.setBounds(836, 426, 60, 12);
-    modAmountHeader.setBounds(910, 426, 48, 12);
+    modSourceHeader.setBounds(750, 424, 80, 14);
+    modDestHeader.setBounds(836, 424, 80, 14);
+    modAmountHeader.setBounds(902, 424, 64, 14);
 
     for (int i = 0; i < 4; ++i)
     {

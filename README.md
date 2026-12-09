@@ -1,0 +1,104 @@
+# polyBraids
+
+A polyphonic VST3 instrument for Windows that pairs the **Braids** macro oscillator
+from Mutable Instruments with the **Surge** filter models (K35 ladder, vintage
+ladder, OB-Xd 12/24 dB, HP and BP variants).
+
+![polyBraids](docs/screenshot-light.png)
+
+## Features
+
+**Oscillator**
+- All 47 Braids macro oscillator models, each with a short description in the
+  model menu
+- Model selection via dropdown or ◀ ▶ buttons
+- Timbre, Color and Noise sliders, global tuning (±2 octaves) and fine tuning
+  (±100 cents)
+- Scope with pre/post filter switch
+
+**Filter**
+- K35 ladder, vintage ladder, OB-Xd 12/24 dB, HP and BP variants, each with its
+  own subtypes (saturation, bass compensation, slope)
+- Cutoff, resonance and drive (pre-filter gain, up to +18 dB)
+- Filter modulation by envelope, LFO and velocity, plus keytracking
+
+**Envelopes**
+- Separate filter and amp ADSRs
+- Each envelope has its own mode (analog/digital, fast/slow)
+
+**Modulation**
+- LFO with six shapes (sine, saw up/down, pulse, triangle, random), free rate or
+  host-synced divisions from 1/128 to 128/1, delay, fade in/out and mono mode
+- 4-slot modulation matrix: mod wheel, velocity, aftertouch, LFO, amp envelope,
+  filter envelope, random → timbre, color, cutoff, resonance, pan, pitch, amp,
+  FM, mod, coarse, fine, trigger, noise
+
+**Voices**
+- 1–12 voices, pan spread, voice phase, steal mode
+- Latch and Kill for held notes
+
+**Interface**
+- Three themes: light (Atari style, default), inverse and dark
+- Value display: hidden, while dragging or always — holding Shift or the right
+  mouse button always reveals the value
+- Preset browser with save/save as, undo/redo, resizable UI with “Size” button
+
+## Installation
+
+1. Download the latest `polyBraids-*.zip` from the
+   [releases](https://github.com/studioBischof/polyBraids/releases) page.
+2. Unzip it and copy the `polyBraids.vst3` folder to
+   `C:\Program Files\Common Files\VST3`.
+3. Rescan your plugins in the DAW.
+
+Presets are stored in `Documents\polyBraids\Presets`.
+
+## Building
+
+Requirements: Windows 10/11 x64, Visual Studio 2022 or newer (MSVC) and
+CMake 3.22+. All third-party code is vendored in `vendor/`, so no package
+manager or submodule checkout is required.
+
+```powershell
+cmake -S . -B build
+cmake --build build --config Release --target MacroSix_VST3 --parallel
+```
+
+The plugin bundle is written to
+`build/MacroSix_artefacts/Release/VST3/polyBraids.vst3`.
+
+An offline render harness (`MacroSixRender`) is included for regression checks:
+
+```powershell
+cmake --build build --config Release --target MacroSixRender
+./build/MacroSixRender_artefacts/Release/MacroSixRender.exe --check-default
+./build/MacroSixRender_artefacts/Release/MacroSixRender.exe --snapshot 1180 700 editor.png
+```
+
+## Project layout
+
+| Path       | Content                                                        |
+|------------|----------------------------------------------------------------|
+| `src/`     | processor, editor, render harness                              |
+| `shared/`  | shared theme and widgets (same code base as polyPlaits)        |
+| `vendor/`  | JUCE, Mutable Instruments eurorack, Surge sst-filters/blocks   |
+| `docs/`    | screenshots, design notes, development log (German)            |
+
+## Documentation
+
+- [Development log (German)](docs/development-de.md) – feature history and design decisions
+- [GUI design notes (German)](docs/gui_vorschlag_umsetzung.md)
+- `docs/design/Layout_polyBraids_Lunacy.free` – editable layout file
+
+## License
+
+Licensed under the **GNU AGPL v3** – see [LICENSE](LICENSE).
+
+Third-party components and their licenses are listed in [NOTICE.md](NOTICE.md).
+polyBraids is an independent project and is not affiliated with Mutable
+Instruments or Surge Synth Team.
+
+## Related
+
+- [polyPlaits](https://github.com/studioBischof/polyPlaits) – the same instrument
+  built around the Plaits macro oscillator.

@@ -1,0 +1,1856 @@
+{
+  "version": "2.4.1",
+  "path": "/Users/bjoern/Documents/Cardinal/patches/Braids_Scope.vcv",
+  "unsaved": true,
+  "zoom": 0.90909290313720703,
+  "gridOffset": [
+    16.20703125,
+    0.025894325226545334
+  ],
+  "modules": [
+    {
+      "id": 4530526050830586,
+      "plugin": "SurgeXTRack",
+      "model": "SurgeXTEGxVCA",
+      "version": "2.2.beta.0",
+      "params": [
+        {
+          "value": 1.0,
+          "id": 0
+        },
+        {
+          "value": 0.0,
+          "id": 1
+        },
+        {
+          "value": 0.0,
+          "id": 2
+        },
+        {
+          "value": 1.2042072228268808e-7,
+          "id": 3
+        },
+        {
+          "value": 0.5984266996383667,
+          "id": 4
+        },
+        {
+          "value": 0.30708587169647217,
+          "id": 5
+        },
+        {
+          "value": 0.50393551588058472,
+          "id": 6
+        },
+        {
+          "value": 0.0,
+          "id": 7
+        },
+        {
+          "value": 1.0,
+          "id": 8
+        },
+        {
+          "value": 1.0,
+          "id": 9
+        },
+        {
+          "value": 1.0,
+          "id": 10
+        },
+        {
+          "value": 0.0,
+          "id": 11
+        },
+        {
+          "value": 0.0,
+          "id": 12
+        },
+        {
+          "value": 0.0,
+          "id": 13
+        },
+        {
+          "value": 0.0,
+          "id": 14
+        },
+        {
+          "value": 0.0,
+          "id": 15
+        },
+        {
+          "value": 0.0,
+          "id": 16
+        },
+        {
+          "value": 0.0,
+          "id": 17
+        },
+        {
+          "value": 0.0,
+          "id": 18
+        },
+        {
+          "value": 0.0,
+          "id": 19
+        },
+        {
+          "value": 0.0,
+          "id": 20
+        },
+        {
+          "value": 0.0,
+          "id": 21
+        },
+        {
+          "value": 0.0,
+          "id": 22
+        },
+        {
+          "value": 0.0,
+          "id": 23
+        },
+        {
+          "value": 0.0,
+          "id": 24
+        },
+        {
+          "value": 0.0,
+          "id": 25
+        },
+        {
+          "value": 0.0,
+          "id": 26
+        },
+        {
+          "value": 0.0,
+          "id": 27
+        },
+        {
+          "value": 0.0,
+          "id": 28
+        },
+        {
+          "value": 0.0,
+          "id": 29
+        },
+        {
+          "value": 0.0,
+          "id": 30
+        },
+        {
+          "value": 0.0,
+          "id": 31
+        },
+        {
+          "value": 0.0,
+          "id": 32
+        },
+        {
+          "value": 0.0,
+          "id": 33
+        },
+        {
+          "value": 0.0,
+          "id": 34
+        },
+        {
+          "value": 0.0,
+          "id": 35
+        },
+        {
+          "value": 0.0,
+          "id": 36
+        },
+        {
+          "value": 0.0,
+          "id": 37
+        },
+        {
+          "value": 0.0,
+          "id": 38
+        },
+        {
+          "value": 0.0,
+          "id": 39
+        },
+        {
+          "value": 1.0,
+          "id": 40
+        },
+        {
+          "value": 0.0,
+          "id": 41
+        },
+        {
+          "value": 0.0,
+          "id": 42
+        },
+        {
+          "value": 0.0,
+          "id": 43
+        }
+      ],
+      "leftModuleId": 8059883433151014,
+      "rightModuleId": 3301054432676279,
+      "data": {
+        "xtshared": {
+          "streamingVersion": 1,
+          "buildInfo": "os:win surge:3313430 buildtime=Feb 28 2026 17:30:51",
+          "isCoupledToGlobalStyle": true,
+          "localStyle": 10001,
+          "localDisplayRegionColor": 900001,
+          "localModulationColor": 900005,
+          "localControlValueColor": 900001,
+          "localPowerButtonColor": 900003
+        },
+        "modulespecific": {
+          "clockStyle": 0
+        }
+      },
+      "pos": [
+        51,
+        0
+      ]
+    },
+    {
+      "id": 6719616159585219,
+      "plugin": "Venom",
+      "model": "Mix4",
+      "version": "2.14.5",
+      "params": [
+        {
+          "value": 1.0024151802062988,
+          "id": 0
+        },
+        {
+          "value": 0.96866095066070557,
+          "id": 1
+        },
+        {
+          "value": 1.0,
+          "id": 2
+        },
+        {
+          "value": 1.0,
+          "id": 3
+        },
+        {
+          "value": 0.45783108472824097,
+          "id": 4
+        },
+        {
+          "value": 0.0,
+          "id": 5
+        },
+        {
+          "value": 0.0,
+          "id": 6
+        },
+        {
+          "value": 0.0,
+          "id": 7
+        }
+      ],
+      "leftModuleId": 7963188863559229,
+      "rightModuleId": 3240073535702156,
+      "data": {
+        "paramLock0": false,
+        "paramDflt0": 1.0,
+        "paramVal0": 1.0024151802062988,
+        "paramName0": "Channel 1 level",
+        "paramLock1": false,
+        "paramDflt1": 1.0,
+        "paramVal1": 0.96866095066070557,
+        "paramName1": "Channel 2 level",
+        "paramLock2": false,
+        "paramDflt2": 1.0,
+        "paramVal2": 1.0,
+        "paramName2": "Channel 3 level",
+        "paramLock3": false,
+        "paramDflt3": 1.0,
+        "paramVal3": 1.0,
+        "paramName3": "Channel 4 level",
+        "paramLock4": false,
+        "paramDflt4": 1.0,
+        "paramVal4": 0.45783108472824097,
+        "paramName4": "Mix level",
+        "paramLock5": false,
+        "paramDflt5": 0.0,
+        "paramVal5": 0.0,
+        "paramName5": "Level Mode",
+        "paramLock6": false,
+        "paramDflt6": 0.0,
+        "paramVal6": 0.0,
+        "paramName6": "Mix Clipping",
+        "paramLock7": false,
+        "paramDflt7": 0.0,
+        "paramVal7": 0.0,
+        "paramName7": "Mix DC Block",
+        "inputName0": "Channel 1",
+        "inputName1": "Channel 2",
+        "inputName2": "Channel 3",
+        "inputName3": "Channel 4",
+        "outputName0": "Mix",
+        "currentTheme": 0,
+        "oversampleStages": 5,
+        "softMute": true,
+        "toggleMute": false,
+        "monoPanLaw": 2,
+        "stereoPanLaw": 10
+      },
+      "pos": [
+        33,
+        0
+      ]
+    },
+    {
+      "id": 7963188863559229,
+      "plugin": "AudibleInstruments",
+      "model": "Braids",
+      "version": "2.0.0",
+      "params": [
+        {
+          "value": 0.0,
+          "id": 0
+        },
+        {
+          "value": -1.0,
+          "id": 1
+        },
+        {
+          "value": 2.384185791015625e-7,
+          "id": 2
+        },
+        {
+          "value": 0.005000122357159853,
+          "id": 3
+        },
+        {
+          "value": 0.95000040531158447,
+          "id": 4
+        },
+        {
+          "value": 1.2210730915285239e-7,
+          "id": 5
+        },
+        {
+          "value": 1.2290237805245852e-7,
+          "id": 6
+        }
+      ],
+      "leftModuleId": 2,
+      "rightModuleId": 6719616159585219,
+      "data": {
+        "settings": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "lowCpu": false
+      },
+      "pos": [
+        17,
+        0
+      ]
+    },
+    {
+      "id": 8059883433151014,
+      "plugin": "SurgeXTRack",
+      "model": "SurgeXTVCF",
+      "version": "2.2.beta.0",
+      "params": [
+        {
+          "value": -1.9000015258789062,
+          "id": 0
+        },
+        {
+          "value": 0.42500016093254089,
+          "id": 1
+        },
+        {
+          "value": 1.0000002384185791,
+          "id": 2
+        },
+        {
+          "value": 0.99999982118606567,
+          "id": 3
+        },
+        {
+          "value": 1.0,
+          "id": 4
+        },
+        {
+          "value": 0.26500022411346436,
+          "id": 5
+        },
+        {
+          "value": 0.010000467300415039,
+          "id": 6
+        },
+        {
+          "value": 0.50500023365020752,
+          "id": 7
+        },
+        {
+          "value": 0.0,
+          "id": 8
+        },
+        {
+          "value": 0.0,
+          "id": 9
+        },
+        {
+          "value": 0.0,
+          "id": 10
+        },
+        {
+          "value": 0.0,
+          "id": 11
+        },
+        {
+          "value": 0.0,
+          "id": 12
+        },
+        {
+          "value": 0.0,
+          "id": 13
+        },
+        {
+          "value": -0.034000001847743988,
+          "id": 14
+        },
+        {
+          "value": 0.0,
+          "id": 15
+        },
+        {
+          "value": 0.0,
+          "id": 16
+        },
+        {
+          "value": 0.0,
+          "id": 17
+        },
+        {
+          "value": 0.0,
+          "id": 18
+        },
+        {
+          "value": 0.0,
+          "id": 19
+        },
+        {
+          "value": 0.0,
+          "id": 20
+        },
+        {
+          "value": 0.0,
+          "id": 21
+        },
+        {
+          "value": 0.0,
+          "id": 22
+        },
+        {
+          "value": 0.0,
+          "id": 23
+        },
+        {
+          "value": 0.0,
+          "id": 24
+        },
+        {
+          "value": 13.0,
+          "id": 25
+        },
+        {
+          "value": 2.0,
+          "id": 26
+        }
+      ],
+      "leftModuleId": 3240073535702156,
+      "rightModuleId": 4530526050830586,
+      "data": {
+        "xtshared": {
+          "streamingVersion": 1,
+          "buildInfo": "os:win surge:3313430 buildtime=Feb 28 2026 17:30:51",
+          "isCoupledToGlobalStyle": true,
+          "localStyle": 10001,
+          "localDisplayRegionColor": 900001,
+          "localModulationColor": 900005,
+          "localControlValueColor": 900001,
+          "localPowerButtonColor": 900003
+        },
+        "modulespecific": {
+          "displayPolyChannel": 0
+        }
+      },
+      "pos": [
+        39,
+        0
+      ]
+    },
+    {
+      "id": 3301054432676279,
+      "plugin": "SurgeXTRack",
+      "model": "SurgeXTEGxVCA",
+      "version": "2.2.beta.0",
+      "params": [
+        {
+          "value": 1.0000003576278687,
+          "id": 0
+        },
+        {
+          "value": 0.0,
+          "id": 1
+        },
+        {
+          "value": 0.0,
+          "id": 2
+        },
+        {
+          "value": 0.48818972706794739,
+          "id": 3
+        },
+        {
+          "value": 0.37795349955558777,
+          "id": 4
+        },
+        {
+          "value": 0.26771578192710876,
+          "id": 5
+        },
+        {
+          "value": 0.66928982734680176,
+          "id": 6
+        },
+        {
+          "value": 0.0,
+          "id": 7
+        },
+        {
+          "value": 1.0,
+          "id": 8
+        },
+        {
+          "value": 1.0,
+          "id": 9
+        },
+        {
+          "value": 1.0,
+          "id": 10
+        },
+        {
+          "value": 0.0,
+          "id": 11
+        },
+        {
+          "value": 3.5762786865234375e-7,
+          "id": 12
+        },
+        {
+          "value": 0.0,
+          "id": 13
+        },
+        {
+          "value": 0.0,
+          "id": 14
+        },
+        {
+          "value": 0.0,
+          "id": 15
+        },
+        {
+          "value": 0.0,
+          "id": 16
+        },
+        {
+          "value": 0.0,
+          "id": 17
+        },
+        {
+          "value": 0.0,
+          "id": 18
+        },
+        {
+          "value": 0.0,
+          "id": 19
+        },
+        {
+          "value": 0.0,
+          "id": 20
+        },
+        {
+          "value": 0.0,
+          "id": 21
+        },
+        {
+          "value": 0.0,
+          "id": 22
+        },
+        {
+          "value": 0.0,
+          "id": 23
+        },
+        {
+          "value": 0.0,
+          "id": 24
+        },
+        {
+          "value": 0.0,
+          "id": 25
+        },
+        {
+          "value": 0.0,
+          "id": 26
+        },
+        {
+          "value": 0.0,
+          "id": 27
+        },
+        {
+          "value": 0.0,
+          "id": 28
+        },
+        {
+          "value": 0.0,
+          "id": 29
+        },
+        {
+          "value": 0.0,
+          "id": 30
+        },
+        {
+          "value": 0.0,
+          "id": 31
+        },
+        {
+          "value": 0.0,
+          "id": 32
+        },
+        {
+          "value": 0.0,
+          "id": 33
+        },
+        {
+          "value": 0.0,
+          "id": 34
+        },
+        {
+          "value": 0.0,
+          "id": 35
+        },
+        {
+          "value": 0.0,
+          "id": 36
+        },
+        {
+          "value": 0.0,
+          "id": 37
+        },
+        {
+          "value": 0.0,
+          "id": 38
+        },
+        {
+          "value": 0.0,
+          "id": 39
+        },
+        {
+          "value": 1.0,
+          "id": 40
+        },
+        {
+          "value": 0.0,
+          "id": 41
+        },
+        {
+          "value": 0.0,
+          "id": 42
+        },
+        {
+          "value": 0.0,
+          "id": 43
+        }
+      ],
+      "leftModuleId": 4530526050830586,
+      "rightModuleId": 3606136179759592,
+      "data": {
+        "xtshared": {
+          "streamingVersion": 1,
+          "buildInfo": "os:win surge:3313430 buildtime=Feb 28 2026 17:30:51",
+          "isCoupledToGlobalStyle": true,
+          "localStyle": 10001,
+          "localDisplayRegionColor": 900001,
+          "localModulationColor": 900005,
+          "localControlValueColor": 900001,
+          "localPowerButtonColor": 900003
+        },
+        "modulespecific": {
+          "clockStyle": 0
+        }
+      },
+      "pos": [
+        63,
+        0
+      ]
+    },
+    {
+      "id": 3240073535702156,
+      "plugin": "Venom",
+      "model": "Mix4",
+      "version": "2.14.5",
+      "params": [
+        {
+          "value": 0.0,
+          "id": 0
+        },
+        {
+          "value": 2.0,
+          "id": 1
+        },
+        {
+          "value": 1.0,
+          "id": 2
+        },
+        {
+          "value": 1.0,
+          "id": 3
+        },
+        {
+          "value": 0.0,
+          "id": 4
+        },
+        {
+          "value": 0.0,
+          "id": 5
+        },
+        {
+          "value": 0.0,
+          "id": 6
+        },
+        {
+          "value": 0.0,
+          "id": 7
+        }
+      ],
+      "leftModuleId": 6719616159585219,
+      "rightModuleId": 8059883433151014,
+      "data": {
+        "paramLock0": false,
+        "paramDflt0": 1.0,
+        "paramVal0": 0.0,
+        "paramName0": "Channel 1 level",
+        "paramLock1": false,
+        "paramDflt1": 1.0,
+        "paramVal1": 2.0,
+        "paramName1": "Channel 2 level",
+        "paramLock2": false,
+        "paramDflt2": 1.0,
+        "paramVal2": 1.0,
+        "paramName2": "Channel 3 level",
+        "paramLock3": false,
+        "paramDflt3": 1.0,
+        "paramVal3": 1.0,
+        "paramName3": "Channel 4 level",
+        "paramLock4": false,
+        "paramDflt4": 1.0,
+        "paramVal4": 0.0,
+        "paramName4": "Mix level",
+        "paramLock5": false,
+        "paramDflt5": 0.0,
+        "paramVal5": 0.0,
+        "paramName5": "Level Mode",
+        "paramLock6": false,
+        "paramDflt6": 0.0,
+        "paramVal6": 0.0,
+        "paramName6": "Mix Clipping",
+        "paramLock7": false,
+        "paramDflt7": 0.0,
+        "paramVal7": 0.0,
+        "paramName7": "Mix DC Block",
+        "inputName0": "Channel 1",
+        "inputName1": "Channel 2",
+        "inputName2": "Channel 3",
+        "inputName3": "Channel 4",
+        "outputName0": "Mix",
+        "currentTheme": 0,
+        "oversampleStages": 5,
+        "softMute": true,
+        "toggleMute": false,
+        "monoPanLaw": 2,
+        "stereoPanLaw": 10
+      },
+      "pos": [
+        36,
+        0
+      ]
+    },
+    {
+      "id": 8789380569246269,
+      "plugin": "SurgeXTRack",
+      "model": "SurgeXTLFO",
+      "version": "2.2.beta.0",
+      "params": [
+        {
+          "value": 0.51399987936019897,
+          "id": 0
+        },
+        {
+          "value": 0.0,
+          "id": 1
+        },
+        {
+          "value": 0.5,
+          "id": 2
+        },
+        {
+          "value": 0.90742844343185425,
+          "id": 3
+        },
+        {
+          "value": 0.80200022459030151,
+          "id": 4
+        },
+        {
+          "value": 0.91999971866607666,
+          "id": 5
+        },
+        {
+          "value": 0.61538463830947876,
+          "id": 6
+        },
+        {
+          "value": 0.61538463830947876,
+          "id": 7
+        },
+        {
+          "value": 1.0,
+          "id": 8
+        },
+        {
+          "value": 1.0,
+          "id": 9
+        },
+        {
+          "value": 0.004999999888241291,
+          "id": 10
+        },
+        {
+          "value": 0.0,
+          "id": 11
+        },
+        {
+          "value": 0.0,
+          "id": 12
+        },
+        {
+          "value": 0.0,
+          "id": 13
+        },
+        {
+          "value": 0.0,
+          "id": 14
+        },
+        {
+          "value": 0.0,
+          "id": 15
+        },
+        {
+          "value": 0.0,
+          "id": 16
+        },
+        {
+          "value": 0.0,
+          "id": 17
+        },
+        {
+          "value": 0.0,
+          "id": 18
+        },
+        {
+          "value": 0.0,
+          "id": 19
+        },
+        {
+          "value": 0.0,
+          "id": 20
+        },
+        {
+          "value": 0.0,
+          "id": 21
+        },
+        {
+          "value": 0.0,
+          "id": 22
+        },
+        {
+          "value": 0.0,
+          "id": 23
+        },
+        {
+          "value": 0.0,
+          "id": 24
+        },
+        {
+          "value": 0.0,
+          "id": 25
+        },
+        {
+          "value": 0.0,
+          "id": 26
+        },
+        {
+          "value": 0.0,
+          "id": 27
+        },
+        {
+          "value": 0.0,
+          "id": 28
+        },
+        {
+          "value": 0.0,
+          "id": 29
+        },
+        {
+          "value": 0.0,
+          "id": 30
+        },
+        {
+          "value": 0.0,
+          "id": 31
+        },
+        {
+          "value": 0.0,
+          "id": 32
+        },
+        {
+          "value": 0.0,
+          "id": 33
+        },
+        {
+          "value": 0.0,
+          "id": 34
+        },
+        {
+          "value": 0.0,
+          "id": 35
+        },
+        {
+          "value": 0.0,
+          "id": 36
+        },
+        {
+          "value": 0.0,
+          "id": 37
+        },
+        {
+          "value": 0.0,
+          "id": 38
+        },
+        {
+          "value": 0.0,
+          "id": 39
+        },
+        {
+          "value": 0.0,
+          "id": 40
+        },
+        {
+          "value": 0.0,
+          "id": 41
+        },
+        {
+          "value": 0.0,
+          "id": 42
+        },
+        {
+          "value": 0.0,
+          "id": 43
+        },
+        {
+          "value": 0.0,
+          "id": 44
+        },
+        {
+          "value": 0.0,
+          "id": 45
+        },
+        {
+          "value": 0.0,
+          "id": 46
+        },
+        {
+          "value": 0.0,
+          "id": 47
+        },
+        {
+          "value": 0.0,
+          "id": 48
+        },
+        {
+          "value": 0.0,
+          "id": 49
+        },
+        {
+          "value": 0.0,
+          "id": 50
+        },
+        {
+          "value": 0.0,
+          "id": 51
+        },
+        {
+          "value": 0.0,
+          "id": 52
+        },
+        {
+          "value": 0.0,
+          "id": 53
+        },
+        {
+          "value": 1.0,
+          "id": 54
+        },
+        {
+          "value": 0.0,
+          "id": 55
+        },
+        {
+          "value": 0.0,
+          "id": 56
+        },
+        {
+          "value": 0.0,
+          "id": 57
+        },
+        {
+          "value": 0.0,
+          "id": 58
+        },
+        {
+          "value": 0.066666670143604279,
+          "id": 59
+        },
+        {
+          "value": 0.13333334028720856,
+          "id": 60
+        },
+        {
+          "value": 0.20000001788139343,
+          "id": 61
+        },
+        {
+          "value": 0.26666668057441711,
+          "id": 62
+        },
+        {
+          "value": 0.3333333432674408,
+          "id": 63
+        },
+        {
+          "value": 0.40000003576278687,
+          "id": 64
+        },
+        {
+          "value": 0.46666669845581055,
+          "id": 65
+        },
+        {
+          "value": 0.53333336114883423,
+          "id": 66
+        },
+        {
+          "value": 0.60000002384185791,
+          "id": 67
+        },
+        {
+          "value": 0.66666668653488159,
+          "id": 68
+        },
+        {
+          "value": 0.73333334922790527,
+          "id": 69
+        },
+        {
+          "value": 0.80000007152557373,
+          "id": 70
+        },
+        {
+          "value": 0.86666673421859741,
+          "id": 71
+        },
+        {
+          "value": 0.93333339691162109,
+          "id": 72
+        },
+        {
+          "value": 1.0,
+          "id": 73
+        },
+        {
+          "value": 0.0,
+          "id": 74
+        },
+        {
+          "value": 0.0,
+          "id": 75
+        },
+        {
+          "value": 0.0,
+          "id": 76
+        },
+        {
+          "value": 0.0,
+          "id": 77
+        },
+        {
+          "value": 0.0,
+          "id": 78
+        },
+        {
+          "value": 0.0,
+          "id": 79
+        },
+        {
+          "value": 0.0,
+          "id": 80
+        },
+        {
+          "value": 0.0,
+          "id": 81
+        },
+        {
+          "value": 0.0,
+          "id": 82
+        },
+        {
+          "value": 0.0,
+          "id": 83
+        },
+        {
+          "value": 0.0,
+          "id": 84
+        },
+        {
+          "value": 0.0,
+          "id": 85
+        },
+        {
+          "value": 0.0,
+          "id": 86
+        },
+        {
+          "value": 0.0,
+          "id": 87
+        },
+        {
+          "value": 0.0,
+          "id": 88
+        },
+        {
+          "value": 0.0,
+          "id": 89
+        },
+        {
+          "value": 0.0,
+          "id": 90
+        },
+        {
+          "value": 16.0,
+          "id": 91
+        },
+        {
+          "value": 1.0,
+          "id": 92
+        },
+        {
+          "value": 1.0,
+          "id": 93
+        },
+        {
+          "value": 0.0,
+          "id": 94
+        },
+        {
+          "value": 0.0,
+          "id": 95
+        },
+        {
+          "value": 1.0,
+          "id": 96
+        }
+      ],
+      "leftModuleId": 7056686251337011,
+      "rightModuleId": 5088796077555902,
+      "data": {
+        "xtshared": {
+          "streamingVersion": 1,
+          "buildInfo": "os:win surge:3313430 buildtime=Feb 28 2026 17:30:51",
+          "isCoupledToGlobalStyle": true,
+          "localStyle": 10001,
+          "localDisplayRegionColor": 900001,
+          "localModulationColor": 900005,
+          "localControlValueColor": 900001,
+          "localPowerButtonColor": 900003
+        },
+        "modulespecific": {
+          "clockStyle": 0,
+          "retriggerFromZero": false,
+          "onepoleFactor": 0.75
+        }
+      },
+      "pos": [
+        -15,
+        0
+      ]
+    },
+    {
+      "id": 5088796077555902,
+      "plugin": "Bogaudio",
+      "model": "Bogaudio-Offset",
+      "version": "2.4.45",
+      "params": [
+        {
+          "value": -0.17999958992004395,
+          "id": 0
+        },
+        {
+          "value": 0.7714003324508667,
+          "id": 1
+        }
+      ],
+      "leftModuleId": 8789380569246269,
+      "rightModuleId": 2,
+      "data": {
+        "disableOutputLimit": false,
+        "offset_first": false
+      },
+      "pos": [
+        5,
+        0
+      ]
+    },
+    {
+      "id": 403026309930971,
+      "plugin": "Autinn",
+      "model": "Scope40",
+      "version": "2.6.30",
+      "params": [
+        {
+          "value": 0.0,
+          "id": 0
+        },
+        {
+          "value": 0.0,
+          "id": 1
+        },
+        {
+          "value": -2.0120482444763184,
+          "id": 2
+        },
+        {
+          "value": -4.7108440399169922,
+          "id": 3
+        },
+        {
+          "value": -2.9939713478088379,
+          "id": 4
+        },
+        {
+          "value": -4.0,
+          "id": 5
+        },
+        {
+          "value": 0.0,
+          "id": 6
+        },
+        {
+          "value": 0.0,
+          "id": 7
+        },
+        {
+          "value": 0.0,
+          "id": 8
+        },
+        {
+          "value": 0.0,
+          "id": 9
+        },
+        {
+          "value": 0.0,
+          "id": 10
+        },
+        {
+          "value": 0.0,
+          "id": 11
+        },
+        {
+          "value": 0.0,
+          "id": 12
+        },
+        {
+          "value": 3.0,
+          "id": 13
+        },
+        {
+          "value": 3.0,
+          "id": 14
+        },
+        {
+          "value": 2.0,
+          "id": 15
+        },
+        {
+          "value": 2.0,
+          "id": 16
+        },
+        {
+          "value": 0.0,
+          "id": 17
+        },
+        {
+          "value": 0.0,
+          "id": 18
+        },
+        {
+          "value": 0.0,
+          "id": 19
+        },
+        {
+          "value": 0.0,
+          "id": 20
+        },
+        {
+          "value": 0.0,
+          "id": 21
+        },
+        {
+          "value": 0.0,
+          "id": 22
+        }
+      ],
+      "data": {
+        "trigSource": 0,
+        "trigMode": 0,
+        "trigEdge": true,
+        "autoTimeMode": true,
+        "showStats": 0,
+        "showGrid": true,
+        "showCenterline": false,
+        "showBaselines": false,
+        "autoTimePeriods": 3,
+        "acCoupling": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "renderModes": [
+          false,
+          false,
+          false,
+          false
+        ]
+      },
+      "pos": [
+        17,
+        1
+      ]
+    },
+    {
+      "id": 2,
+      "plugin": "Cardinal",
+      "model": "HostMIDI",
+      "version": "2.0.0",
+      "params": [],
+      "leftModuleId": 5088796077555902,
+      "rightModuleId": 7963188863559229,
+      "data": {
+        "pwRange": 0.0,
+        "smooth": false,
+        "forceGateGaps": false,
+        "channels": 1,
+        "polyMode": 0,
+        "lastPitch": 8192,
+        "lastMod": 0,
+        "inputChannel": 0,
+        "outputChannel": 0
+      },
+      "pos": [
+        8,
+        0
+      ]
+    },
+    {
+      "id": 3606136179759592,
+      "plugin": "Cardinal",
+      "model": "HostAudio8",
+      "version": "2.0.0",
+      "params": [],
+      "leftModuleId": 3301054432676279,
+      "rightModuleId": 4761189231468939,
+      "data": {
+        "dcFilter": false
+      },
+      "pos": [
+        75,
+        0
+      ]
+    },
+    {
+      "id": 459083893380563,
+      "plugin": "Cardinal",
+      "model": "HostParametersMap",
+      "version": "2.0.0",
+      "params": [],
+      "leftModuleId": 4761189231468939,
+      "data": {
+        "maps": [
+          {
+            "hostParamId": 0,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 7963188863559229,
+            "paramId": 6
+          },
+          {
+            "hostParamId": 1,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 7963188863559229,
+            "paramId": 3
+          },
+          {
+            "hostParamId": 2,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 7963188863559229,
+            "paramId": 5
+          },
+          {
+            "hostParamId": 3,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 7963188863559229,
+            "paramId": 4
+          },
+          {
+            "hostParamId": 4,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 7963188863559229,
+            "paramId": 2
+          },
+          {
+            "hostParamId": 5,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 8059883433151014,
+            "paramId": 3
+          },
+          {
+            "hostParamId": 6,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 8059883433151014,
+            "paramId": 0
+          },
+          {
+            "hostParamId": 7,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 8059883433151014,
+            "paramId": 1
+          },
+          {
+            "hostParamId": 8,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 8059883433151014,
+            "paramId": 2
+          },
+          {
+            "hostParamId": 9,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 8059883433151014,
+            "paramId": 6
+          },
+          {
+            "hostParamId": 10,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 8789380569246269,
+            "paramId": 0
+          },
+          {
+            "hostParamId": 11,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 8789380569246269,
+            "paramId": 3
+          },
+          {
+            "hostParamId": 12,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 8789380569246269,
+            "paramId": 1
+          },
+          {
+            "hostParamId": 13,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 8789380569246269,
+            "paramId": 2
+          },
+          {
+            "hostParamId": 14,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 5088796077555902,
+            "paramId": 0
+          },
+          {
+            "hostParamId": 15,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 5088796077555902,
+            "paramId": 1
+          },
+          {
+            "hostParamId": 16,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 8059883433151014,
+            "paramId": 7
+          },
+          {
+            "hostParamId": 17,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 8059883433151014,
+            "paramId": 5
+          },
+          {
+            "hostParamId": 18,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 3301054432676279,
+            "paramId": 0
+          },
+          {
+            "hostParamId": 19,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": 3301054432676279,
+            "paramId": 12
+          },
+          {
+            "hostParamId": 255,
+            "inverted": false,
+            "smooth": true,
+            "moduleId": -1,
+            "paramId": 0
+          }
+        ]
+      },
+      "pos": [
+        94,
+        0
+      ]
+    },
+    {
+      "id": 7056686251337011,
+      "plugin": "Cardinal",
+      "model": "HostTime",
+      "version": "2.0.0",
+      "params": [],
+      "rightModuleId": 8789380569246269,
+      "data": {
+        "barDivision": 1
+      },
+      "pos": [
+        -23,
+        0
+      ]
+    },
+    {
+      "id": 4761189231468939,
+      "plugin": "Cardinal",
+      "model": "HostMIDIMap",
+      "version": "2.0.0",
+      "params": [],
+      "leftModuleId": 3606136179759592,
+      "rightModuleId": 459083893380563,
+      "data": {
+        "maps": [
+          {
+            "cc": 1,
+            "moduleId": 4530526050830586,
+            "paramId": 3
+          },
+          {
+            "cc": 2,
+            "moduleId": 4530526050830586,
+            "paramId": 4
+          },
+          {
+            "cc": 3,
+            "moduleId": 4530526050830586,
+            "paramId": 5
+          },
+          {
+            "cc": 4,
+            "moduleId": 4530526050830586,
+            "paramId": 6
+          },
+          {
+            "cc": 5,
+            "moduleId": 3301054432676279,
+            "paramId": 3
+          },
+          {
+            "cc": 6,
+            "moduleId": 3301054432676279,
+            "paramId": 4
+          },
+          {
+            "cc": 7,
+            "moduleId": 3301054432676279,
+            "paramId": 5
+          },
+          {
+            "cc": 8,
+            "moduleId": 3301054432676279,
+            "paramId": 6
+          },
+          {
+            "cc": -1,
+            "moduleId": -1,
+            "paramId": 0
+          }
+        ],
+        "smooth": true,
+        "channel": 0
+      },
+      "pos": [
+        83,
+        0
+      ]
+    }
+  ],
+  "cables": [
+    {
+      "id": 5274604555437376,
+      "outputModuleId": 3240073535702156,
+      "outputId": 0,
+      "inputModuleId": 403026309930971,
+      "inputId": 3,
+      "color": "#ff9352"
+    },
+    {
+      "id": 686619435973855,
+      "outputModuleId": 6719616159585219,
+      "outputId": 0,
+      "inputModuleId": 403026309930971,
+      "inputId": 2,
+      "color": "#ff5252"
+    },
+    {
+      "id": 3775565111029332,
+      "outputModuleId": 3301054432676279,
+      "outputId": 2,
+      "inputModuleId": 3240073535702156,
+      "inputId": 1,
+      "color": "#ff5293"
+    },
+    {
+      "id": 6334419464549615,
+      "outputModuleId": 4530526050830586,
+      "outputId": 2,
+      "inputModuleId": 6719616159585219,
+      "inputId": 1,
+      "color": "#e8ff52"
+    },
+    {
+      "id": 2974148102690066,
+      "outputModuleId": 2,
+      "outputId": 2,
+      "inputModuleId": 3240073535702156,
+      "inputId": 0,
+      "color": "#a852ff"
+    },
+    {
+      "id": 6608346973792434,
+      "outputModuleId": 2,
+      "outputId": 2,
+      "inputModuleId": 6719616159585219,
+      "inputId": 0,
+      "color": "#ff5252"
+    },
+    {
+      "id": 3143050880534375,
+      "outputModuleId": 7963188863559229,
+      "outputId": 0,
+      "inputModuleId": 403026309930971,
+      "inputId": 0,
+      "color": "#52ffbe"
+    },
+    {
+      "id": 3599089649130523,
+      "outputModuleId": 2,
+      "outputId": 2,
+      "inputModuleId": 4530526050830586,
+      "inputId": 4,
+      "color": "#a8ff52"
+    },
+    {
+      "id": 4079215005450326,
+      "outputModuleId": 2,
+      "outputId": 2,
+      "inputModuleId": 3301054432676279,
+      "inputId": 4,
+      "color": "#ff9352"
+    },
+    {
+      "id": 7036586071167283,
+      "outputModuleId": 2,
+      "outputId": 2,
+      "inputModuleId": 8059883433151014,
+      "inputId": 2,
+      "color": "#ff9352"
+    },
+    {
+      "id": 7615300335360982,
+      "outputModuleId": 2,
+      "outputId": 0,
+      "inputModuleId": 8059883433151014,
+      "inputId": 3,
+      "color": "#ff9352"
+    },
+    {
+      "id": 4040241776341923,
+      "outputModuleId": 4530526050830586,
+      "outputId": 2,
+      "inputModuleId": 8059883433151014,
+      "inputId": 4,
+      "color": "#ffd452"
+    },
+    {
+      "id": 3804873613768542,
+      "outputModuleId": 2,
+      "outputId": 1,
+      "inputModuleId": 3301054432676279,
+      "inputId": 2,
+      "color": "#ff9352"
+    },
+    {
+      "id": 1475704626744715,
+      "outputModuleId": 2,
+      "outputId": 1,
+      "inputModuleId": 4530526050830586,
+      "inputId": 2,
+      "color": "#ff5252"
+    },
+    {
+      "id": 2481118271833187,
+      "outputModuleId": 2,
+      "outputId": 0,
+      "inputModuleId": 7963188863559229,
+      "inputId": 1,
+      "color": "#ffd452"
+    },
+    {
+      "id": 6477525520536293,
+      "outputModuleId": 7056686251337011,
+      "outputId": 3,
+      "inputModuleId": 8789380569246269,
+      "inputId": 2,
+      "color": "#52ffff"
+    },
+    {
+      "id": 5625275298674969,
+      "outputModuleId": 8059883433151014,
+      "outputId": 0,
+      "inputModuleId": 3301054432676279,
+      "inputId": 0,
+      "color": "#52beff"
+    },
+    {
+      "id": 4786205093726441,
+      "outputModuleId": 7963188863559229,
+      "outputId": 0,
+      "inputModuleId": 8059883433151014,
+      "inputId": 0,
+      "color": "#52ffbe"
+    },
+    {
+      "id": 777253170636497,
+      "outputModuleId": 3301054432676279,
+      "outputId": 0,
+      "inputModuleId": 3606136179759592,
+      "inputId": 0,
+      "color": "#52ffff"
+    },
+    {
+      "id": 4949356378501350,
+      "outputModuleId": 5088796077555902,
+      "outputId": 0,
+      "inputModuleId": 403026309930971,
+      "inputId": 1,
+      "color": "#e8ff52"
+    },
+    {
+      "id": 3484170196596728,
+      "outputModuleId": 6719616159585219,
+      "outputId": 0,
+      "inputModuleId": 7963188863559229,
+      "inputId": 3,
+      "color": "#52ff7d"
+    },
+    {
+      "id": 7634627020068213,
+      "outputModuleId": 2,
+      "outputId": 1,
+      "inputModuleId": 8789380569246269,
+      "inputId": 1,
+      "color": "#52beff"
+    },
+    {
+      "id": 3626926167185336,
+      "outputModuleId": 8789380569246269,
+      "outputId": 0,
+      "inputModuleId": 5088796077555902,
+      "inputId": 2,
+      "color": "#52ffff"
+    },
+    {
+      "id": 3752558371842939,
+      "outputModuleId": 2,
+      "outputId": 1,
+      "inputModuleId": 8789380569246269,
+      "inputId": 0,
+      "color": "#527dff"
+    }
+  ]
+}

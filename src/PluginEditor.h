@@ -125,7 +125,6 @@ private:
 
 
 
-    MacroSixSectionFrame filterModsFrame { "FILTER MODS" };
 
 
     MacroSixSectionFrame lfoFrame { "LFO CONFIG" };
@@ -143,8 +142,9 @@ private:
     std::unique_ptr<UiSectionBuilder> macroOscSection;
     std::unique_ptr<UiSectionBuilder> modMatrixSection;
     std::unique_ptr<UiSectionBuilder> scopeSection;
-    void layoutMacroOscSection(juce::Rectangle<int> frame);
-    void layoutModMatrixSection(juce::Rectangle<int> frame);
+    std::unique_ptr<UiSectionBuilder> filterModsSection;
+    void layoutModelRow(juce::Rectangle<int> frame);
+    void layoutModMatrixSection(juce::Rectangle<int> frame, const UiNodeSpec& node);
     juce::File voicesSectionFile() const;
     juce::File uiSectionFile(const juce::String& fileName) const;
     void installFactoryPresets();

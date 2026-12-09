@@ -28,7 +28,7 @@ public:
         auto r = getLocalBounds().toFloat();
 
         const auto outer = getLocalBounds();
-        g.setColour(panel);
+        g.setColour(control);
         g.fillRect(outer);
         g.setColour(outline);
         g.drawRect(outer.reduced(1), 1);

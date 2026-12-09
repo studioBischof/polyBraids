@@ -486,7 +486,7 @@ int main(int argc, char** argv)
             if (auto* knob = dynamic_cast<MacroSixKnob*>(&c))
                 for (auto* child : knob->getChildren())
                     if (auto* label = dynamic_cast<juce::Label*>(child))
-                        if (label->getText() == title)
+                        if (label->getText().equalsIgnoreCase(title))
                             return knob;
 
             for (auto* child : c.getChildren())
@@ -571,7 +571,7 @@ int main(int argc, char** argv)
                             const juce::String& text) -> juce::Label*
         {
             if (auto* label = dynamic_cast<juce::Label*>(&c))
-                if (label->getText() == text)
+                if (label->getText().equalsIgnoreCase(text))
                     return label;
 
             for (auto* child : c.getChildren())
@@ -587,7 +587,7 @@ int main(int argc, char** argv)
             if (auto* knob = dynamic_cast<MacroSixKnob*>(&c))
                 for (auto* child : knob->getChildren())
                     if (auto* label = dynamic_cast<juce::Label*>(child))
-                        if (label->getText() == text)
+                        if (label->getText().equalsIgnoreCase(text))
                             return knob;
 
             for (auto* child : c.getChildren())
@@ -647,7 +647,7 @@ int main(int argc, char** argv)
                              const juce::String& text) -> juce::TextButton*
         {
             if (auto* button = dynamic_cast<juce::TextButton*>(&c))
-                if (button->getButtonText() == text)
+                if (button->getButtonText().equalsIgnoreCase(text))
                     return button;
 
             for (auto* child : c.getChildren())
@@ -678,7 +678,7 @@ int main(int argc, char** argv)
             if (auto* knob = dynamic_cast<MacroSixKnob*>(&c))
                 for (auto* child : knob->getChildren())
                     if (auto* label = dynamic_cast<juce::Label*>(child))
-                        if (label->getText() == title)
+                        if (label->getText().equalsIgnoreCase(title))
                             return knob;
 
             for (auto* child : c.getChildren())

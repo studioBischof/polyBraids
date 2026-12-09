@@ -53,6 +53,26 @@ ladder, OB-Xd 12/24 dB, HP and BP variants).
 
 Presets are stored in `Documents\polyBraids\Presets`.
 
+## Presets
+
+A factory bank is included in [`presets/`](presets) (also shipped as
+`polyBraids-presets.zip` with the release):
+
+Chip Cymbals · Dirty Pulse · Epic Saw Pad · Feierabend · Floating ·
+High Modem Sounds · Ice Christals · Init · Ladder Brass · LFO_Plucks ·
+LFO_Plucks_Longer · Random Hold · Random Hold 2 · Rings · Saw Pad · Sphere ·
+Teenytiny · Telephone_Sines
+
+### Installing the presets
+
+1. Unzip `polyBraids-presets.zip` (or copy the `.xml` files from `presets/`).
+2. Put them into `Documents\polyBraids\Presets`.
+3. Open polyBraids and press **Rescan** next to the preset list.
+4. Select a preset from the dropdown; the ◀ ▶ buttons step through the bank.
+
+Presets only contain sound parameters — theme and value-label settings stay
+untouched when you load one.
+
 ## Building
 
 Requirements: Windows 10/11 x64, Visual Studio 2022 or newer (MSVC) and
@@ -81,6 +101,7 @@ cmake --build build --config Release --target MacroSixRender
 |------------|----------------------------------------------------------------|
 | `src/`     | processor, editor, render harness                              |
 | `shared/`  | shared theme and widgets (same code base as polyPlaits)        |
+| `presets/` | factory preset bank (XML)                                      |
 | `vendor/`  | JUCE, Mutable Instruments eurorack, Surge sst-filters/blocks   |
 | `docs/`    | screenshots, design notes, development log (German)            |
 

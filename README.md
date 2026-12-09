@@ -4,6 +4,8 @@ A polyphonic VST3 instrument for Windows that pairs the **Braids** macro oscilla
 from Mutable Instruments with the **Surge** filter models (K35 ladder, vintage
 ladder, OB-Xd 12/24 dB, HP and BP variants).
 
+This synth is work in progress and gets more features as I design more presets. I always wanted an Ambika-like VST with Braids in polyphony and used to design complicated setups in cardinal. Now it is much easier and with some good room IR, stereo compressor and tape sim behind it it sounds superb.
+
 ![polyBraids](docs/screenshot-light.png)
 
 ## Features

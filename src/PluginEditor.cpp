@@ -272,6 +272,27 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
     macroOscSection->build(uiSectionFile("macroOsc.json"), "macroOsc",
                            defaultMacroOscSection(376, false));
 
+    // Keep the value-in-title behaviour for the parameter captions.
+    if (auto* knob = dynamic_cast<MacroSixKnob*>(
+            macroOscSection->getControlForParameter("timbre")))
+        if (auto* title = dynamic_cast<juce::Label*>(
+                macroOscSection->getComponent("timbreTitle")))
+            knob->onDragText = [title](const juce::String& valueText)
+            {
+                title->setText(valueText.isEmpty() ? juce::String("TIMBRE") : valueText,
+                               juce::dontSendNotification);
+            };
+    if (auto* knob = dynamic_cast<MacroSixKnob*>(
+            macroOscSection->getControlForParameter("color")))
+        if (auto* title = dynamic_cast<juce::Label*>(
+                macroOscSection->getComponent("colorTitle")))
+            knob->onDragText = [title](const juce::String& valueText)
+            {
+                title->setText(valueText.isEmpty() ? juce::String("COLOR") : valueText,
+                               juce::dontSendNotification);
+            };
+
+
     modMatrixSection = std::make_unique<UiSectionBuilder>(processor.apvts, content);
     modMatrixSection->registerCustomLayout("modMatrix",
                                            [this](juce::Rectangle<int> r,

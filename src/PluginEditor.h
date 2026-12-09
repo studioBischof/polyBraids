@@ -124,14 +124,11 @@ private:
     juce::Label masterTitle;
 
 
-    MacroSixSectionFrame macroOscFrame { "MACRO OSC" };
-    MacroSixSectionFrame scopeFrame { "SCOPE" };
 
     MacroSixSectionFrame filterModsFrame { "FILTER MODS" };
 
 
     MacroSixSectionFrame lfoFrame { "LFO CONFIG" };
-    MacroSixSectionFrame modMatrixFrame { "MOD MATRIX" };
     MacroSixSectionFrame voiceHoldFrame { "VOICE HOLD" };
     MacroSixSectionFrame ampFrame { "AMP" };
 
@@ -143,6 +140,11 @@ private:
     std::unique_ptr<UiSectionBuilder> voiceHoldSection;
     std::unique_ptr<UiSectionBuilder> ampSection;
     std::unique_ptr<UiSectionBuilder> lfoSection;
+    std::unique_ptr<UiSectionBuilder> macroOscSection;
+    std::unique_ptr<UiSectionBuilder> modMatrixSection;
+    std::unique_ptr<UiSectionBuilder> scopeSection;
+    void layoutMacroOscSection(juce::Rectangle<int> frame);
+    void layoutModMatrixSection(juce::Rectangle<int> frame);
     juce::File voicesSectionFile() const;
     juce::File uiSectionFile(const juce::String& fileName) const;
     void installFactoryPresets();

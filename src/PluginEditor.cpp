@@ -261,11 +261,13 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
     lfoSection->build(uiSectionFile("lfo.json"), "lfo", defaultLfoSection());
 
     macroOscSection = std::make_unique<UiSectionBuilder>(processor.apvts, content);
-    macroOscSection->registerComponent("modelDescription", &modelDescription);
+    // The model texts come from the JSON (textFrom) and are resolved here.
+    macroOscSection->resolveText = [this](const juce::String& source)
+    {
+        return modelTextFor(source);
+    };
     macroOscSection->registerComponent("timbreTitle", &timbreTitle);
-    macroOscSection->registerComponent("timbreDescription", &timbreDescription);
     macroOscSection->registerComponent("colorTitle", &colorTitle);
-    macroOscSection->registerComponent("colorDescription", &colorDescription);
     macroOscSection->registerCustomLayout("modelRow",
                                           [this](juce::Rectangle<int> r, const UiNodeSpec&)
                                           { layoutModelRow(r); });
@@ -430,17 +432,16 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
         if (settingsOverlay != nullptr)
         {
             settingsOverlay->setState(currentTheme, numbersMode);
-    auto versionText = juce::String(POLY_VERSION_STRING);
+            auto versionText = juce::String(POLY_VERSION_STRING);
 
-    if (versionText.endsWith(".0"))
-        versionText = versionText.dropLastCharacters(2);
+            if (versionText.endsWith(".0"))
+                versionText = versionText.dropLastCharacters(2);
 
-    settingsOverlay->setAboutInfo(juce::String("Version ") + versionText,
-                                  "https://github.com/studioBischof/polyBraids");
-    settingsOverlay->onReloadUi = [this] { reloadVoicesSection(); };
-    settingsOverlay->setReloadVisible(true);
-    settingsOverlay->onReloadUi = [this] { reloadVoicesSection(); };
-    settingsOverlay->setReloadVisible(true);
+            settingsOverlay->setAboutInfo(
+                juce::String("Version ") + versionText,
+                "https://github.com/studioBischof/polyBraids");
+            settingsOverlay->onReloadUi = [this] { reloadVoicesSection(); };
+            settingsOverlay->setReloadVisible(true);
             settingsOverlay->setBounds(getLocalBounds());
             settingsOverlay->setVisible(true);
             settingsOverlay->toFront(true);
@@ -665,33 +666,6 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
     for (auto& label : sectionLabels)
         label.setVisible(false);
 
-    auto setupDescription = [this](juce::TextEditor& editor)
-    {
-        editor.setMultiLine(true);
-        editor.setReadOnly(true);
-        editor.setCaretVisible(false);
-        editor.setScrollbarsShown(false);
-        editor.setPopupMenuEnabled(false);
-        editor.setColour(juce::TextEditor::backgroundColourId, juce::Colours::transparentBlack);
-        editor.setColour(juce::TextEditor::textColourId, dimText);
-        editor.setColour(juce::TextEditor::outlineColourId, juce::Colours::transparentBlack);
-        editor.setColour(juce::TextEditor::focusedOutlineColourId,
-                         juce::Colours::transparentBlack);
-        editor.setFont(juce::Font(juce::FontOptions(13.0f)));
-        editor.setJustification(juce::Justification::topLeft);
-        editor.setInterceptsMouseClicks(false, false);
-        content.addAndMakeVisible(editor);
-    };
-
-    setupDescription(modelDescription);
-    setupDescription(timbreDescription);
-    setupDescription(colorDescription);
-
-    // Timbre/colour carry a short model-dependent description line under the
-    // heading.
-    timbreDescription.setFont(juce::Font(juce::FontOptions(13.0f)));
-    colorDescription.setFont(juce::Font(juce::FontOptions(13.0f)));
-
     auto scopeComponent = std::make_unique<ScopeComponent>(processor);
     scopeComponent->setFramed(true);
     scope = std::move(scopeComponent);
@@ -716,7 +690,8 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
 
     applyNumbersMode();
 
-    settingsOverlay = std::make_unique<GuiSettingsOverlay>();
+    settingsOverlay = std::make_unique<GuiSettingsOverlay>(
+        loadGuiSettingsTexts(uiSectionFile("settings.json")));
     settingsOverlay->onThemeSelected = [this](int index) { setTheme(index, true); };
     settingsOverlay->onNumbersModeSelected =
         [this](int mode) { setNumbersMode(mode, true); };
@@ -1251,11 +1226,27 @@ void MacroSixEditor::updateModelText()
         juce::jlimit(0, 46, (int)processor.apvts.getRawParameterValue("shape")->load());
     const auto& info = braidsModelInfo()[(size_t)model];
 
-    modelDescription.setText(info.description, false);
-    timbreDescription.setText(info.timbre, false);
-    colorDescription.setText(info.color, false);
+    if (macroOscSection != nullptr)
+        macroOscSection->refreshTexts();
+
     lastModel = model;
     resized();
+}
+
+juce::String MacroSixEditor::modelTextFor(const juce::String& source) const
+{
+    const int model =
+        juce::jlimit(0, 46, (int)processor.apvts.getRawParameterValue("shape")->load());
+    const auto& info = braidsModelInfo()[(size_t)model];
+
+    if (source == "model.description")
+        return info.description;
+    if (source == "model.timbre")
+        return info.timbre;
+    if (source == "model.color")
+        return info.color;
+
+    return {};
 }
 
 void MacroSixEditor::paint(juce::Graphics& g)

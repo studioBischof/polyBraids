@@ -477,7 +477,7 @@ int main(int argc, char** argv)
     if (argc > 1 && juce::String(argv[1]) == "--check-value-label")
     {
         auto editor = std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());
-        editor->setSize(1180, 700);
+        editor->setSize(1220, 676);
         editor->resized();
 
         auto findKnob = [](auto&& self, juce::Component& c,
@@ -563,7 +563,7 @@ int main(int argc, char** argv)
     if (argc > 1 && juce::String(argv[1]) == "--check-title-values")
     {
         auto editor = std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());
-        editor->setSize(1180, 700);
+        editor->setSize(1220, 676);
         editor->resized();
         editor->setVisible(true);
 
@@ -639,7 +639,7 @@ int main(int argc, char** argv)
     if (argc > 1 && juce::String(argv[1]) == "--check-numbers-mode")
     {
         auto editor = std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());
-        editor->setSize(1180, 700);
+        editor->setSize(1220, 676);
         editor->resized();
         editor->setVisible(true);
 
@@ -739,7 +739,7 @@ int main(int argc, char** argv)
     if (argc > 1 && juce::String(argv[1]) == "--snapshot-settings")
     {
         auto editor = std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());
-        editor->setSize(1180, 700);
+        editor->setSize(1220, 676);
         editor->resized();
         editor->setVisible(true);
 

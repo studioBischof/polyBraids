@@ -136,6 +136,85 @@ int main(int argc, char** argv)
         return 0;
     }
 
+    if (argc > 1 && juce::String(argv[1]) == "--bench")
+    {
+        const int bVoices  = argc > 2 ? std::atoi(argv[2]) : 24;
+        const int bUnison  = argc > 3 ? std::atoi(argv[3]) : 8;
+        const int bNotes   = argc > 4 ? std::atoi(argv[4]) : 3;
+        const int bBlock   = argc > 5 ? std::atoi(argv[5]) : 512;
+        const double bSec  = argc > 6 ? std::atof(argv[6]) : 5.0;
+        const int bShape   = argc > 7 ? std::atoi(argv[7]) : 0;
+        const int bFilter  = argc > 8 ? std::atoi(argv[8]) : 0;
+        const float bNoise = argc > 9 ? (float)std::atof(argv[9]) : 0.0f;
+
+        auto setParam = [&](const char* id, float value)
+        {
+            if (auto* p = processor->apvts.getParameter(id))
+                p->setValueNotifyingHost(p->convertTo0to1(value));
+        };
+
+        setParam("voiceCount", (float)bVoices);
+        setParam("unison", (float)bUnison);
+        setParam("shape", (float)bShape);
+        setParam("filterType", (float)bFilter);
+        setParam("noise", bNoise);
+        setParam("ampSustain", 1.0f);
+        setParam("ampRelease", 1.0f);
+        setParam("filterSustain", 0.5f);
+        setParam("stealMode", 1.0f);
+
+        processor->setPlayConfigDetails(0, 2, sampleRate, bBlock);
+        processor->prepareToPlay(sampleRate, bBlock);
+
+        juce::AudioBuffer<float> buffer(2, bBlock);
+        juce::MidiBuffer midi;
+
+        for (int i = 0; i < bNotes; ++i)
+            midi.addEvent(juce::MidiMessage::noteOn(1, 60 + i, (juce::uint8)100), 0);
+
+        const int totalBlocks = (int)(sampleRate * bSec / bBlock);
+        if (totalBlocks <= 0)
+        {
+            std::cerr << "too few blocks\n";
+            return 1;
+        }
+
+        // Warmup: let envelopes reach sustain and caches settle.
+        for (int b = 0; b < 16; ++b)
+        {
+            buffer.clear();
+            processor->processBlock(buffer, midi);
+            midi.clear();
+        }
+
+        const juce::int64 t0 = juce::Time::getHighResolutionTicks();
+
+        for (int b = 0; b < totalBlocks; ++b)
+        {
+            buffer.clear();
+            processor->processBlock(buffer, midi);
+            midi.clear();
+        }
+
+        const juce::int64 t1 = juce::Time::getHighResolutionTicks();
+        const double wall =
+            (double)(t1 - t0) / (double)juce::Time::getHighResolutionTicksPerSecond();
+        const double audio = (double)totalBlocks * bBlock / sampleRate;
+
+        std::cout << "BENCH voices=" << bVoices << " unison=" << bUnison
+                  << " notes=" << bNotes << " block=" << bBlock
+                  << " shape=" << bShape << " filter=" << bFilter
+                  << " noise=" << bNoise
+                  << " audioSec=" << audio
+                  << " wallSec=" << wall
+                  << " rtFactor=" << (wall / audio)
+                  << " cpuPct=" << (wall / audio * 100.0)
+                  << " usPerBlock=" << (wall / totalBlocks * 1e6)
+                  << "\n";
+
+        return 0;
+    }
+
     if (argc > 1 && juce::String(argv[1]) == "--check-default")
     {
         auto value = [&](const char* id)

@@ -411,7 +411,7 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
                              defaultFilterModsSection());
 
     const int initialFilterType =
-        juce::jlimit(0, 5, (int)processor.apvts.getRawParameterValue("filterType")->load());
+        juce::jlimit(0, 8, (int)processor.apvts.getRawParameterValue("filterType")->load());
     filterSubtypeControl->setFilterType(initialFilterType);
     lastFilterType = initialFilterType;
 
@@ -1233,6 +1233,7 @@ void MacroSixEditor::writePreset(const juce::File& file)
     state.setProperty("lfoShapeOrder", 2, nullptr);
     state.setProperty("envModeOrder", 3, nullptr);
     state.setProperty("oscTriggerOrder", 2, nullptr);
+    state.setProperty("filterTypeOrder", 2, nullptr);
     state.setProperty("preset", file.getFileName(), nullptr);
     // Presets must not carry the theme; it is part of the plugin/DAW state.
     state.removeProperty("theme", nullptr);
@@ -1408,7 +1409,7 @@ void MacroSixEditor::timerCallback()
         updateModelText();
 
     const int filterType =
-        juce::jlimit(0, 5, (int)processor.apvts.getRawParameterValue("filterType")->load());
+        juce::jlimit(0, 8, (int)processor.apvts.getRawParameterValue("filterType")->load());
 
     if (filterType != lastFilterType && filterSubtypeControl != nullptr)
     {

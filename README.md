@@ -56,7 +56,8 @@ This synth is work in progress and gets more features as I design more presets. 
    [releases](https://github.com/studioBischof/polyBraids/releases) page.
 2. Unzip it and copy the `polyBraids.vst3` folder to
    `C:\Program Files\Common Files\VST3`.
-3. Rescan your plugins in the DAW.
+3. Rescan your plugins in the DAW. In Bitwig a rescan is enough; the DAW does
+   not need to be restarted.
 
 Presets are stored in `Documents\polyBraids\Presets`.
 
@@ -114,7 +115,12 @@ An offline render harness (`MacroSixRender`) is included for regression checks:
 cmake --build build --config Release --target MacroSixRender
 ./build/MacroSixRender_artefacts/Release/MacroSixRender.exe --check-default
 ./build/MacroSixRender_artefacts/Release/MacroSixRender.exe --snapshot 1180 700 editor.png
+./build/MacroSixRender_artefacts/Release/MacroSixRender.exe --bench 24 8 3 512 5 0 1 0
 ```
+
+The `--bench` mode measures single-core CPU load for a held chord
+(`<voices> <unison> <notes> <block> <seconds> <shape> <filterType> <noise>`,
+see [docs/performance-de.md](docs/performance-de.md)).
 
 ## Project layout
 
@@ -130,6 +136,7 @@ cmake --build build --config Release --target MacroSixRender
 
 - [Development log (German)](docs/development-de.md) – feature history and design decisions
 - [GUI design notes (German)](docs/gui_vorschlag_umsetzung.md)
+- [CPU analysis (German)](docs/performance-de.md) – 24-voice/unison CPU measurements and optimization assessment
 - `docs/design/Layout_polyBraids_Lunacy.free` – editable layout file
 
 ## License

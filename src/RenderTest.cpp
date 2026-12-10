@@ -853,6 +853,105 @@ int main(int argc, char** argv)
         return 0;
     }
 
+    if (argc > 1 && juce::String(argv[1]) == "--check-scope-switch")
+    {
+        auto setParam = [&](const char* id, float value)
+        {
+            if (auto* p = processor->apvts.getParameter(id))
+                p->setValueNotifyingHost(p->convertTo0to1(value));
+        };
+
+        processor->setPlayConfigDetails(0, 2, sampleRate, blockSize);
+        processor->prepareToPlay(sampleRate, blockSize);
+
+        juce::AudioBuffer<float> buffer(2, blockSize);
+        juce::MidiBuffer midi;
+        midi.addEvent(juce::MidiMessage::noteOn(1, 60, (juce::uint8)100), 0);
+
+        auto run = [&](int blocks)
+        {
+            for (int b = 0; b < blocks; ++b)
+            {
+                buffer.clear();
+                processor->processBlock(buffer, midi);
+                midi.clear();
+            }
+        };
+
+        std::vector<float> scope((size_t)32768);
+        auto history = [&] { return processor->readScopeSamples(scope.data(), 32768); };
+
+        setParam("scopeLfo", 0.0f);
+        run(40);
+        const int preHistory = history();
+
+        processor->setScopeLfoIndex(1);
+        setParam("scopeLfo", 1.0f);
+        run(1);
+        const int lfo1History = history();
+
+        run(20);
+        const int lfo1Full = history();
+
+        processor->setScopeLfoIndex(2);
+        run(1);
+        const int lfo2History = history();
+
+        std::cout << "pre=" << preHistory << " lfo1AfterSwitch=" << lfo1History
+                  << " lfo1After20Blocks=" << lfo1Full
+                  << " lfo2AfterSwitch=" << lfo2History << "\n";
+
+        const bool ok = preHistory >= blockSize
+                        && lfo1History <= blockSize * 2
+                        && lfo2History <= blockSize * 2;
+        return ok ? 0 : 1;
+    }
+
+    if (argc > 1 && juce::String(argv[1]) == "--snapshot-saveas")
+    {
+        const int theme = argc > 2 ? std::atoi(argv[2]) : 0;
+
+        auto editor = std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());
+        editor->setSize(1220, 676);
+        editor->resized();
+        editor->setVisible(true);
+
+        if (auto* macro = dynamic_cast<MacroSixEditor*>(editor.get()))
+            for (int i = 0; i < theme; ++i)
+                macro->toggleTheme();
+
+        auto findButton = [](auto&& self, juce::Component& c,
+                             const juce::String& text) -> juce::TextButton*
+        {
+            if (auto* button = dynamic_cast<juce::TextButton*>(&c))
+                if (button->getButtonText() == text)
+                    return button;
+
+            for (auto* child : c.getChildren())
+                if (auto* found = self(self, *child, text))
+                    return found;
+
+            return nullptr;
+        };
+
+        if (auto* saveAs = findButton(findButton, *editor, "Save As"))
+            if (saveAs->onClick)
+                saveAs->onClick();
+
+        const auto image = editor->createComponentSnapshot(editor->getLocalBounds());
+        const auto file = juce::File::getCurrentWorkingDirectory().getChildFile("saveas.png");
+        file.deleteFile();
+
+        if (auto out = file.createOutputStream())
+        {
+            juce::PNGImageFormat png;
+            png.writeImageToStream(image, *out);
+        }
+
+        std::cout << "Wrote " << file.getFullPathName() << "\n";
+        return 0;
+    }
+
     if (argc > 1 && juce::String(argv[1]) == "--snapshot")
     {
         const int snapWidth = argc > 2 ? std::atoi(argv[2]) : 980;

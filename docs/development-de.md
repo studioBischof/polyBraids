@@ -1,9 +1,12 @@
 # polyBraids
 
 VST3-/Standalone-Instrument auf Basis von Mutable Instruments **Braids** mit
-Surge-**K35**-Filter. Windows x64, JUCE 8, MSVC 2026. **Version 0.7**.
+Surge-**K35**-Filter. Windows x64, JUCE 8, MSVC 2026. **Version 0.7.1**.
 
-## Änderungen 0.7
+## Änderungen 0.7 / 0.7.1
+
+- Build-Repos enthalten `shared/` als **Git-Subtree**; Klonen und ZIP-Download
+  bauen ohne zusätzlichen Geschwisterordner (0.7.1).
 
 - Dritte Hüllkurve **AUX ENVELOPE** (ENV AUX) mit eigenem A/D/S/R,
   Kurven-Buttons und Envelope-Mode; Umschalter FILTER ENVELOPE /
@@ -340,14 +343,14 @@ Beim Modellwechsel ruft der Editor `refreshTexts()` der Sektion auf.
 ## Gemeinsames Theme
 
 Farbpalette, Theme-Zustand, `MacroSixSlider`, `SquareLookAndFeel` und
-`styleComponentForTheme` liegen in:
+`styleComponentForTheme` liegen im Unterverzeichnis:
 
 ```
-..\shared\UiTheme.h
+shared\UiTheme.h
 ```
 
-Änderungen dort werden nach einem Rebuild von beiden Projekten
-(polyBraids und polyPlaits) übernommen.
+Die Kopie in jedem Projekt stammt aus dem gemeinsamen `polyShared`-Repo und
+wird per `git subtree pull` aktualisiert.
 
 ## Abhängigkeiten
 

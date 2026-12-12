@@ -644,7 +644,6 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
 
     setupHistoryCaption(undoLabel, "UNDO");
     setupHistoryCaption(redoLabel, "REDO");
-    setupHistoryCaption(masterFxCaption, "MASTER-FX");
 
 
     auto stepPreset = [this](int delta)
@@ -1293,7 +1292,6 @@ void MacroSixEditor::applyTheme()
         atariLook ? dimText : accent.withAlpha(0.75f);
     undoLabel.setColour(juce::Label::textColourId, historyCaptionColour);
     redoLabel.setColour(juce::Label::textColourId, historyCaptionColour);
-    masterFxCaption.setColour(juce::Label::textColourId, historyCaptionColour);
 
     for (auto& label : sectionLabels)
         label.setColour(juce::Label::textColourId, accent);
@@ -2383,27 +2381,22 @@ void MacroSixEditor::resized()
     masterTitle.setVisible(false);
 
     if (masterVolume != nullptr)
-        masterVolume->setBounds(1220 - 268, 17, 196, 46);
+        masterVolume->setBounds(970, 17, 196, 46);
 
-    // [bar] ER (knob) > Comp > Tape ... — the master FX chain section,
-    // right-aligned against the master volume. The frame is exactly as tall
-    // as the title-row buttons (28 px) so its top and bottom lines meet the
-    // row; only a small horizontal inset is added left and right.
-    // Laid out from the right; the "..." button covers everything between the
-    // tape switch and the section edge, so the area around the dots opens the
-    // overlay too.
+    // [bar] ER (knob) > Comp > Tape ... — the master FX chain section, aligned
+    // exactly with the LFO section below (x = 738, width = 224) and as tall as
+    // the title-row buttons (28 px).
     {
-        constexpr int fxRight = 944;
+        constexpr int fxLeft = 738;   // same x as the LFO section
+        constexpr int fxWidth = 224;  // same width as the LFO section
         constexpr int fxY = 18;
         constexpr int fxHeight = 28;
-        constexpr int fxGap = 3;
+        constexpr int fxGap = 2;
         constexpr int frameInsetX = 5;
+        constexpr int fxRight = fxLeft + fxWidth - frameInsetX;
         constexpr int editWidth = 30;
-        // Widths cover the uppercase labels even in the old bold (active)
-        // state without horizontal squeezing: bold "TAPE" is ~35.5 px and bold
-        // "COMP" ~40.2 px at the 15 px font used by MacroSixPushButton, plus
-        // the 2 px inset on each side. Since the stage words now use the calm
-        // regular weight, there is a little slack, never a squeeze.
+        // Widths cover the uppercase labels in the calm regular weight without
+        // squeezing; the dots button closes the row.
         constexpr int tapeWidth = 41;
         constexpr int compWidth = 47;
         constexpr int erWidth = 24;
@@ -2437,29 +2430,20 @@ void MacroSixEditor::resized()
         placeFx(erButton, erWidth);
         placeFx(masterFxSwitch, masterWidth);
 
-        // x now sits one gap left of the master bar.
-        const int contentLeft = x + fxGap;
-
-        masterFxFrame.setBounds(contentLeft - frameInsetX, fxY,
-                                fxRight - contentLeft + frameInsetX * 2,
-                                fxHeight);
+        masterFxFrame.setBounds(fxLeft, fxY, fxWidth, fxHeight);
 
         // Wash the whole frame area (including the outer border on both sides),
         // so the entire box greys out when master FX is off. Click-through.
-        masterFxDim.setBounds(contentLeft - frameInsetX, fxY,
-                              fxRight - contentLeft + frameInsetX * 2, fxHeight);
+        masterFxDim.setBounds(fxLeft, fxY, fxWidth, fxHeight);
         masterFxDim.toFront(false);
-
-        masterFxCaption.setBounds(masterFxFrame.getX(), masterFxFrame.getBottom(),
-                                  masterFxFrame.getWidth(), 12);
     }
 
     // The meter belongs to the master slider, so it sits right next to it.
     if (levelMeter != nullptr)
-        levelMeter->setBounds(1140, 18, 14, 28);
+        levelMeter->setBounds(1172, 18, 14, 28);
 
-    // Flush with the right edge of the voices column (978 + 224 = 1202).
-    settingsButton.setBounds(1174, 18, 28, 28);
+    // Far right, just outside the voices column.
+    settingsButton.setBounds(1190, 18, 28, 28);
 
     // Undo/redo form their own block. They sit as far left as the mockup has
     // them (right after the subtitle, which ends at x = 208) so the preset

@@ -192,7 +192,6 @@ private:
     FlashTextButton redoButton{ ">" };
     juce::Label undoLabel;
     juce::Label redoLabel;
-    juce::Label masterFxCaption;
     std::vector<juce::File> presetFiles;
     MacroSixKnob* masterVolume = nullptr;
     std::unique_ptr<GuiSettingsOverlay> settingsOverlay;

@@ -2381,26 +2381,24 @@ void MacroSixEditor::resized()
     masterTitle.setVisible(false);
 
     if (masterVolume != nullptr)
-        masterVolume->setBounds(970, 17, 196, 46);
+        masterVolume->setBounds(952, 17, 196, 46);
 
-    // [bar] ER (knob) > Comp > Tape ... — the master FX chain section, aligned
-    // exactly with the LFO section below (x = 738, width = 224) and as tall as
-    // the title-row buttons (28 px).
+    // [bar] ER (knob) > Comp > Tape ... — the master FX chain section, left
+    // aligned with the LFO section and shortened so the master volume keeps its
+    // original position and length.
     {
         constexpr int fxLeft = 738;   // same x as the LFO section
-        constexpr int fxWidth = 224;  // same width as the LFO section
+        constexpr int fxWidth = 207;  // ends before the master volume
         constexpr int fxY = 18;
         constexpr int fxHeight = 28;
         constexpr int fxGap = 2;
         constexpr int frameInsetX = 5;
         constexpr int fxRight = fxLeft + fxWidth - frameInsetX;
-        constexpr int editWidth = 30;
-        // Widths cover the uppercase labels in the calm regular weight without
-        // squeezing; the dots button closes the row.
-        constexpr int tapeWidth = 41;
-        constexpr int compWidth = 47;
-        constexpr int erWidth = 24;
-        constexpr int arrowWidth = 12;
+        constexpr int editWidth = 24;
+        constexpr int tapeWidth = 38;
+        constexpr int compWidth = 42;
+        constexpr int erWidth = 22;
+        constexpr int arrowWidth = 11;
         constexpr int mixWidth = 24;
         constexpr int masterWidth = 10;
 
@@ -2440,10 +2438,10 @@ void MacroSixEditor::resized()
 
     // The meter belongs to the master slider, so it sits right next to it.
     if (levelMeter != nullptr)
-        levelMeter->setBounds(1162, 18, 14, 28);
+        levelMeter->setBounds(1140, 18, 14, 28);
 
-    // Far right, with a little breathing room to the meter and the window edge.
-    settingsButton.setBounds(1186, 18, 28, 28);
+    // Restore the original spacing: meter, then the settings button.
+    settingsButton.setBounds(1174, 18, 28, 28);
 
     // Undo/redo form their own block. They sit as far left as the mockup has
     // them (right after the subtitle, which ends at x = 208) so the preset

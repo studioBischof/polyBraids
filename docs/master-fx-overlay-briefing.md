@@ -247,8 +247,8 @@ Sektions-Captions „EARLY REFLECTIONS IR“ / „COMP MID“ / „COMP SIDE“ 
   (`ampSection`, `PluginEditor.cpp` ~Z.349) per
   `dynamic_cast<MacroSixKnob*>(ampSection->getControlForParameter("ampVolume"))`
   → `setHighlighted(true)`.
-- Caption der Hauptseite unter dem FX-Rahmen bleibt **„MASTER-FX“** (Platzgrund) —
-  nicht ändern.
+- Die frühere Caption „MASTER-FX“ unter dem FX-Rahmen entfällt; der Rahmen
+  sitzt bündig mit der LFO-Sektion (`x=738, Breite 224`).
 
 ## 3. Overlays skalieren immer uniform mit (beide!)
 
@@ -323,8 +323,8 @@ Prinzip wie die Hauptseite: **gleicher Skalenfaktor**
 4. Bedienung: IPS-Toggle wechselt `tapeSpeed` klickfrei (bestehender Crossfade),
    Sync swappt Rate↔Division, Attachments synchron zur Titelzeile,
    Value-in-Label/Shift/Rechtsklick/Doppelklick unverändert, Presets laden korrekt.
-5. Hauptseite: Caption „MASTER-FX“ unverändert; ampVolume-Knob grau;
-   Haupt-Meter unverändert.
+5. Hauptseite: FX-Rahmen bündig mit der LFO-Sektion, ohne „MASTER-FX“-Caption;
+   ampVolume-Knob grau; Haupt-Meter unverändert.
 6. Chain-Text §9: Titelzeile ER/COMP/TAPE und Overlay-Chain ER/COMP/TAPE
    in regular (kein Bold), aktiv nur Unterstrich, inaktiv `dimText`;
    Master-Balken, IPS/SYNC unverändert. Vergleich: `master-fx-header-calm-v4.png`.

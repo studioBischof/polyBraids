@@ -2440,10 +2440,10 @@ void MacroSixEditor::resized()
 
     // The meter belongs to the master slider, so it sits right next to it.
     if (levelMeter != nullptr)
-        levelMeter->setBounds(1172, 18, 14, 28);
+        levelMeter->setBounds(1162, 18, 14, 28);
 
-    // Far right, just outside the voices column.
-    settingsButton.setBounds(1190, 18, 28, 28);
+    // Far right, with a little breathing room to the meter and the window edge.
+    settingsButton.setBounds(1186, 18, 28, 28);
 
     // Undo/redo form their own block. They sit as far left as the mockup has
     // them (right after the subtitle, which ends at x = 208) so the preset

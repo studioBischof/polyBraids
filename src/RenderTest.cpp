@@ -853,6 +853,156 @@ int main(int argc, char** argv)
         return 0;
     }
 
+    if (argc > 1 && juce::String(argv[1]) == "--check-preset-load")
+    {
+        auto editor = std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());
+        editor->setSize(1220, 676);
+        editor->resized();
+        editor->setVisible(true);
+
+        std::function<juce::ComboBox*(juce::Component&)> findPresetBox =
+            [&](juce::Component& c) -> juce::ComboBox*
+        {
+            if (auto* box = dynamic_cast<juce::ComboBox*>(&c))
+                for (int i = 0; i < box->getNumItems(); ++i)
+                    if (box->getItemText(i).containsIgnoreCase("Init"))
+                        return box;
+
+            for (auto* child : c.getChildren())
+                if (auto* found = findPresetBox(*child))
+                    return found;
+
+            return nullptr;
+        };
+
+        auto* box = findPresetBox(*editor);
+
+        if (box == nullptr)
+        {
+            std::cout << "preset box not found\n";
+            return 1;
+        }
+
+        int ringsId = 0;
+
+        for (int i = 0; i < box->getNumItems(); ++i)
+            if (box->getItemText(i) == "Rings")
+                ringsId = i + 1;
+
+        if (ringsId == 0)
+        {
+            std::cout << "Rings not found\n";
+            return 1;
+        }
+
+        box->setSelectedId(ringsId, juce::sendNotificationSync);
+
+        juce::Timer::callAfterDelay(
+            400, [] { juce::MessageManager::getInstance()->stopDispatchLoop(); });
+        juce::MessageManager::getInstance()->runDispatchLoop();
+
+        std::cout << "selected=" << box->getText()
+                  << " preset="
+                  << processor->apvts.state.getProperty("preset", "").toString()
+                  << "\n";
+
+        return 0;
+    }
+
+    if (argc > 1 && juce::String(argv[1]) == "--check-preset-folders")
+    {
+        auto editor = std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());
+        editor->setSize(1220, 676);
+        editor->resized();
+        editor->setVisible(true);
+
+        std::function<juce::ComboBox*(juce::Component&)> findPresetBox =
+            [&](juce::Component& c) -> juce::ComboBox*
+        {
+            if (auto* box = dynamic_cast<juce::ComboBox*>(&c))
+                for (int i = 0; i < box->getNumItems(); ++i)
+                    if (box->getItemText(i).containsIgnoreCase("Init"))
+                        return box;
+
+            for (auto* child : c.getChildren())
+                if (auto* found = findPresetBox(*child))
+                    return found;
+
+            return nullptr;
+        };
+
+        auto* box = findPresetBox(*editor);
+
+        if (box == nullptr)
+        {
+            std::cout << "preset box not found\n";
+            return 1;
+        }
+
+        for (int i = 0; i < box->getNumItems(); ++i)
+            std::cout << (i + 1) << ": " << box->getItemText(i) << "\n";
+
+        return 0;
+    }
+
+    if (argc > 1 && juce::String(argv[1]) == "--check-filter-order")
+    {
+        auto editor = std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());
+        editor->setSize(1220, 676);
+        editor->resized();
+        editor->setVisible(true);
+
+        std::function<juce::ComboBox*(juce::Component&)> findFilter =
+            [&](juce::Component& c) -> juce::ComboBox*
+        {
+            if (auto* box = dynamic_cast<juce::ComboBox*>(&c))
+            {
+                for (int i = 0; i < box->getNumItems(); ++i)
+                    if (box->getItemText(i).containsIgnoreCase("K35"))
+                        return box;
+            }
+
+            for (auto* child : c.getChildren())
+                if (auto* found = findFilter(*child))
+                    return found;
+
+            return nullptr;
+        };
+
+        auto* box = findFilter(*editor);
+
+        if (box == nullptr)
+        {
+            std::cout << "filter combo not found\n";
+            return 1;
+        }
+
+        juce::StringArray shown;
+
+        for (int i = 1; i <= box->getNumItems(); ++i)
+            shown.add(box->getItemText(i - 1));
+
+        std::cout << "items=" << shown.joinIntoString(" | ") << "\n";
+
+        auto sorted = shown;
+        sorted.sort(true);
+        const bool alphabetical = shown == sorted;
+
+        if (auto* p = processor->apvts.getParameter("filterType"))
+        {
+            p->setValueNotifyingHost(p->convertTo0to1(4.0f));
+            std::cout << "paramValue=" << p->getValue()
+                      << " raw=" << processor->apvts.getRawParameterValue("filterType")->load()
+                      << " comboId=" << box->getSelectedId() << "\n";
+        }
+
+        std::cout << "alphabetical=" << (alphabetical ? "yes" : "no")
+                  << " selected='" << box->getText() << "'"
+                  << " (expected 'LP Diode Ladder')\n";
+
+        return alphabetical && box->getText() == "LP Diode Ladder" ? 0 : 1;
+    }
+
     if (argc > 1 && juce::String(argv[1]) == "--check-scope-switch")
     {
         auto setParam = [&](const char* id, float value)

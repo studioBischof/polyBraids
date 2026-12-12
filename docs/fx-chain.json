@@ -1,0 +1,66 @@
+{
+  "name": "Master FX Chain",
+  "version": 1,
+  "description": "Startpunkt fuer die spaetere Einbindung einer Master-FX-Kette in polyBraids (Room -> Compressor -> Tape). Die Werte sind Planungs-Defaults: 'normalized' ist 0..1 (portabel, wird beim Einbau auf die konkreten Ranges gemappt), 'approx' ist der ungefaehre physikalische Wert zur Orientierung. Lizenz-Hinweis: polyBraids ist AGPLv3, daher sind alle Quellen (GPLv3/MIT) kompatibel.",
+  "chain": [
+    { "id": "room", "name": "Room (kurzer Raum)", "source": "Surge XT Reverb1 (sst-effects, GPLv3)", "target": "Seventh Heaven 'Studio B Close' @ ~30% Mix" },
+    { "id": "compressor", "name": "M/S Kompressor", "source": "Airwindows ButterComp2 (MIT) o.ae. sauberer Opto-Kompressor", "target": "Millennia TCL-2 '18 Stereo Vocal Widener' (M/S)" },
+    { "id": "tape", "name": "Tape-Saettigung (subtil)", "source": "ChowTapeModel (GPLv3) oder Airwindows ToTape6 (MIT)", "target": "Softube Tape, zahm, kaum hoerbar" }
+  ],
+
+  "room": {
+    "source": "Surge XT Reverb1",
+    "parameters": [
+      { "id": "roomMix",         "label": "Mix",        "type": "float",  "unit": "%",   "min": 0,     "max": 100,   "default": 30,    "normalized": 0.30,  "note": "Ziel ~30%, nicht 50%" },
+      { "id": "roomPredelay",    "label": "Pre-Delay",  "type": "float",  "unit": "ms",  "min": 0,     "max": 32000, "default": 2,     "normalized": 0.00006, "note": "Close-Mikro = praktisch keine Vorverzoegerung (0-2 ms)" },
+      { "id": "roomShape",       "label": "Room Shape", "type": "choice", "unit": "",    "choices": ["Type 1", "Type 2", "Type 3", "Type 4"], "default": 1, "note": "kleinste/dichteste Raumform" },
+      { "id": "roomSize",        "label": "Size",       "type": "float",  "unit": "%",   "min": 0,     "max": 100,   "default": 18,    "normalized": 0.18,  "note": "groesster Hebel fuer 'klein/trocken'; bei Bedarf 10-15%" },
+      { "id": "roomDecay",       "label": "Decay Time", "type": "float",  "unit": "s",   "min": 0,     "max": 64,    "default": 0.19,  "normalized": 0.003,  "note": "sehr kurz; bei Bedarf 0.10-0.15 s" },
+      { "id": "roomHfDamping",   "label": "HF Damping", "type": "float",  "unit": "%",   "min": 0,     "max": 100,   "default": 45,    "normalized": 0.45,  "note": "71% war zu dumpf; 'Close' ist hell/natuerlich" },
+      { "id": "roomLowCut",      "label": "Low Cut",    "type": "float",  "unit": "Hz",  "min": 20,    "max": 20000, "default": 110,   "normalized": 0.015, "note": "raeumt den Matsch unten weg" },
+      { "id": "roomPeakFreq",    "label": "Peak Freq",  "type": "float",  "unit": "Hz",  "min": 20,    "max": 20000, "default": 440,   "normalized": 0.065, "note": "neutral" },
+      { "id": "roomPeakGain",    "label": "Peak Gain",  "type": "float",  "unit": "dB",  "min": -24,   "max": 24,    "default": 0,     "normalized": 0.50,  "note": "neutral" },
+      { "id": "roomHighCut",     "label": "High Cut",   "type": "float",  "unit": "Hz",  "min": 20,    "max": 20000, "default": 20000, "normalized": 1.0,   "note": "offen; optional 8-12 kHz, falls zu 'airy'" },
+      { "id": "roomWidth",       "label": "Width",      "type": "float",  "unit": "dB",  "min": -24,   "max": 24,    "default": 0,     "normalized": 0.50,  "note": "Weite kommt vom Kompressor, nicht vom Hall" }
+    ]
+  },
+
+  "compressor": {
+    "source": "TCL-2 Mapping (mid-side)",
+    "topology": "mid-side",
+    "note": "Der 'Widener'-Charakter entsteht durch die M/S-Topologie (getrennte Mid- und Side-Bearbeitung), NICHT durch eine Magie des TCL-2. Werte pro Pfad stammen aus der Dekodierung von '18 Stereo Vocal Widener.vstpreset' (normalized exakt, approx orientierend).",
+    "global": [
+      { "id": "compEnabled",     "label": "Enabled",     "type": "bool",   "default": true },
+      { "id": "compTopology",    "label": "Topology",    "type": "choice", "choices": ["Tube", "Transistor"], "default": 1, "note": "Transistor" },
+      { "id": "compFeedForward", "label": "Feed-Forward", "type": "bool",   "default": false, "note": "Feedback Default; Toggle auf Feed-Forward" }
+    ],
+    "mid": [
+      { "id": "compThrMid", "label": "Threshold", "type": "float", "unit": "dB",   "normalized": 0.336, "approx": -20.0,  "note": "approx: -30..0 dB" },
+      { "id": "compAttMid", "label": "Attack",    "type": "float", "unit": "ms",   "normalized": 0.168, "approx": 1.0,    "note": "approx: gestuft 0.15..32 ms" },
+      { "id": "compRelMid", "label": "Release",   "type": "float", "unit": "s",    "normalized": 0.270, "approx": 0.4,    "note": "approx: gestuft" },
+      { "id": "compRatMid", "label": "Ratio",     "type": "float", "unit": ":1",   "normalized": 0.078, "approx": 2.0,    "note": "sehr niedrige Ratio (sanft)" },
+      { "id": "compLevMid", "label": "Level",     "type": "float", "unit": "dB",   "normalized": 0.570, "approx": 2.0,    "note": "Makeup-Gain" }
+    ],
+    "side": [
+      { "id": "compThrSide", "label": "Threshold", "type": "float", "unit": "dB",   "normalized": 0.474, "approx": -16.0,  "note": "approx: -30..0 dB" },
+      { "id": "compAttSide", "label": "Attack",    "type": "float", "unit": "ms",   "normalized": 0.210, "approx": 2.0,    "note": "approx: gestuft 0.15..32 ms" },
+      { "id": "compRelSide", "label": "Release",   "type": "float", "unit": "s",    "normalized": 0.210, "approx": 0.3,    "note": "approx: gestuft" },
+      { "id": "compRatSide", "label": "Ratio",     "type": "float", "unit": ":1",   "normalized": 0.168, "approx": 2.5,    "note": "sehr niedrige Ratio (sanft)" },
+      { "id": "compLevSide", "label": "Level",     "type": "float", "unit": "dB",   "normalized": 0.678, "approx": 3.0,    "note": "Makeup-Gain" }
+    ]
+  },
+
+  "tape": {
+    "source": "ChowTapeModel",
+    "note": "Zahm: keine Verzerrung, maximal leichte Saettigung. Degrade/Loss/Chew/Wow/Flutter bleiben 0.",
+    "parameters": [
+      { "id": "tapeEnabled", "label": "Enabled",   "type": "bool",  "default": true },
+      { "id": "tapeDrive",   "label": "Drive",     "type": "float", "unit": "dB", "min": 0, "max": 24, "default": 1.0, "note": "sehr niedrig, nur leichte Saettigung" },
+      { "id": "tapeSaturate","label": "Saturation","type": "float", "unit": "%",  "min": 0, "max": 100, "default": 30, "note": "zurueckhaltend" },
+      { "id": "tapeMix",     "label": "Mix",       "type": "float", "unit": "%",  "min": 0, "max": 100, "default": 50, "note": "subtil; ggf. trockener" },
+      { "id": "tapeTone",    "label": "Tone",      "type": "float", "unit": "",   "min": -1, "max": 1, "default": 0, "note": "neutral" },
+      { "id": "tapeBias",    "label": "Bias",      "type": "float", "unit": "",   "min": 0, "max": 1, "default": 0.5, "note": "neutral" },
+      { "id": "tapeOversample", "label": "Oversampling", "type": "choice", "choices": ["Off", "2x", "4x", "8x"], "default": 2, "note": "fuer Qualitaet" }
+    ]
+  }
+}

@@ -1,9 +1,37 @@
 # polyBraids
 
 VST3-/Standalone-Instrument auf Basis von Mutable Instruments **Braids** mit
-Surge-**K35**-Filter. Windows x64, JUCE 8, MSVC 2026. **Version 0.7.2**.
+Surge-**K35**-Filter und vollständiger Master-FX-Kette. Windows x64, JUCE 8,
+MSVC 2026. **Version 1.0**.
+
+## Änderungen 1.0
+
+- **Master FX** (`src/MasterFx.cpp/.h`): IR-Faltung, Mid/Side-Kompressor und
+  Tape-Stufe (Hysterese, 30/15-IPS-Loss-Filter, Wow/Flutter) mit eigenem
+  **MASTER FX CHAIN**-Overlay, Stage-Schaltern und Master-Bypass.
+- **10-Slot-Mod-Matrix** statt 5; Quellen `ENV Amp`, `ENV Filter`, `ENV AUX`,
+  `LFO1Ramp`, `LFO2Ramp` und die Rate-Varianten `LFO1/2`, `LFO1/4`,
+  `LFO2/2`, `LFO2/4`.
+- **Ruhigerer Chain-Text** (`setCalmText`), kompakte Chain-Box im Overlay,
+  Init-Preset immer oben.
+- Filter-Typ-/Kompensationswechsel mit kurzem Fade statt Knacksen;
+  Saturation 0 blendet Hysterese (und DC-Blocker) aus, IPS Off den
+  Kompensations-Shelf.
+- Settings-Overlay mit Versionsanzeige, Projektlink und
+  **THANKS TO THE OPEN SOURCE FROM**-Credits; „Reload UI" entfernt.
+- Presets: Master-FX-Block in allen Factory-Presets, Master aus; neue
+  Defaults für IR (10 % Mix), Tape (Bias 0.5, Output-Null bei +15 dB),
+  Flutter (Depth/Rate 0.30), IPS Off.
 
 ## Änderungen 0.7 / 0.7.2
+
+- Mod-Matrix: pro Slot ein Schalter links neben SOURCE. Inaktive Slots werden
+  grau und sind gesperrt; ihre Modulationsziele bleiben gespeichert.
+- Neue Modulationsziele `Matrix/MOD1Am` … `Matrix/MOD10Am`: Damit lässt sich
+  der Amount eines Matrix-Slots selbst modulieren (z. B. LFO → `MOD1Am`).
+- Das Fenster lässt sich jetzt bis 900 × 500 px verkleinern; das komplette
+  Layout skaliert weiterhin gleichmäßig.
+- Mod-Matrix-Migration: `modMatrixOrder` 16 (neue MODxAm-Ziele einsortiert).
 
 - 0.7.2: Scope-Kopfzeile rechtsbündig bis an den Rahmen, Trennlinie länger
   Richtung PRE; Aux-A/D/R und LFO2-Delay/Fade zeigen dieselben Einheiten
@@ -22,8 +50,11 @@ Surge-**K35**-Filter. Windows x64, JUCE 8, MSVC 2026. **Version 0.7.2**.
   LFOR1/LFOR2 fahren die Rate von 0,01 bis 50 Hz (0 % = Reglerwert).
 - Sequencer-Schritte und alle Sustain-Regler in Prozent (0–100 %);
   Preset-Migration über `levelPercentOrder` (2).
-- Mod-Matrix-Migration: `modMatrixOrder` 11 (ENV AUX einsortiert,
-  alte LFO/LFO2/Rate-Ziele werden zu None, LFOR1/LFOR2 ergänzt).
+- Mod-Matrix-Migration: `modMatrixOrder` 14 (ENV AUX einsortiert,
+  alte LFO/LFO2/Rate-Ziele werden zu None, LFOR1/LFOR2 ergänzt; danach
+  12 Tape-Ziele einsortiert; zuletzt Namen von Zielen und Quellen auf
+  `Sektion/Name` umgestellt, alte Ziele/Quellen bleiben über stabile IDs
+  erhalten).
 - Curve-Slider: inaktive Shapes (Sine, Pulse, S&H, Random Smooth) komplett
   grau ohne Griff; Griff in Dark/Inverse dunkel und halbtransparent,
   in Atari hell.
@@ -73,9 +104,11 @@ Surge-**K35**-Filter. Windows x64, JUCE 8, MSVC 2026. **Version 0.7.2**.
 - [x] Latch/Kill in der VOICE HOLD-Sektion (Spalte 5): gehaltene Noten werden
       gespeichert, ein neuer Akkord nach vollständigem Loslassen ersetzt sie;
       Kill leert den Speicher
-- [x] Modmatrix: 5 Slots; Sources AT, ENV A/F/ENV AUX, LFO1, LFO2, MODW,
-      RAND, SEQ, SEQ T, VEL; Ziele u. a. Amp, Cutoff, Detune, LFOR1/LFOR2,
-      Notes, Pitch, Timbre, Trigger; alphabetisch sortierte Auswahllisten
+- [x] Modmatrix: 5 Slots; Sources Ctrl/AT, Env/ENV A, Env/ENV F,
+      Env/ENV AUX, LFO/LFO1, LFO/LFO2, Ctrl/MODW, Rand/RAND, Seq/SEQ,
+      Seq/SEQ T, Ctrl/VEL; Ziele u. a. Amp, Cutoff, Detune, LFOR1/LFOR2,
+      Notes, Pitch, Timbre, Trigger; nach Sektion gruppierte, hierarchische
+      Auswahllisten (Untermenüs je Sektion)
 - [x] Step-Sequencer mit SeqT-Notenmodus und optionalem DAW-Sync
       (Transport + BPM-Rate)
 - [x] Amp-ADSR (A/D/S/R) zusätzlich zum Filter-ADSR
@@ -137,7 +170,23 @@ $cmake = "C:\Program Files\Microsoft Visual Studio\18\Community\Common7\IDE\Comm
 ```
 
 Der fertige VST3-Bundle liegt unter `build/MacroSix_artefacts/Release/VST3/polyBraids.vst3`.
-Für den gemeinsamen Ordner nach `../VST3` kopieren.
+Der Build deployt automatisch nach `../VST3/polyBraids.vst3`.
+
+### Alte VST-Builds
+
+Mit jedem Deploy wird das vorhandene ältere Bundle gelöscht, damit nur der
+aktuelle Stand im `VST3`-Ordner liegt. Ist das Bundle gerade von der DAW
+geladen, lockt Windows die DLL: Dann wird es als `polyBraids.vst3.old`
+beiseitegelegt (nur bei ebenfalls gelocktem `.old` mit Zeitstempel). Nicht mehr
+gelockte Altlasten werden beim nächsten Build entfernt. Nach dem Schließen der
+DAW bleiben so nur der zuletzt geladene (gelockte) Stand und der neue Build
+übrig.
+
+Manuell aufräumen (nur bei geschlossener DAW):
+
+```powershell
+Remove-Item -Recurse -Force ..\VST3\*.vst3.old*
+```
 
 
 ## Artefakte
@@ -227,11 +276,13 @@ Presets liegen als XML-Dateien in:
 - Fine Tuning (Default 0, -100..+100 Cent)
 - Latch (Default aus): hält gespielte Noten; Kill löscht den Latch-Speicher;
   "Kill Latch" ist als Automation-Parameter verfügbar (steigende Flanke)
-- Modmatrix: 5 × Source (None/AT/ENV A/ENV AUX/ENV F/LFO1/LFO2/MODW/RAND/SEQ/
-  SEQ T/VEL), Destination (None/Amp/Coarse/Color/Cutoff/Detune/ENV A/
+- Modmatrix: 5 × Source (None, Ctrl/AT, Env/ENV A, Env/ENV AUX, Env/ENV F,
+  LFO/LFO1, LFO/LFO2, Ctrl/MODW, Rand/RAND, Seq/SEQ, Seq/SEQ T, Ctrl/VEL),
+  Destination (None/Amp/Coarse/Color/Cutoff/Detune/ENV A/
   ENV AUX/ENV F/Fine/FM/LFOR1/LFOR2/Noise/Notes/Pan/Pitch/Range/Resonance/
   Timbre/Time/Trigger), Amount −100…+100 %, Mittelstellung bei 0 markiert;
-  die Auswahllisten werden alphabetisch sortiert; LFOR1/LFOR2 regeln die
+  die Auswahllisten werden nach Sektion gruppiert (Untermenüs, Leaf-Namen
+  im geschlossenen Dropdown); LFOR1/LFOR2 regeln die
   LFO-Rate über den vollen Parameterbereich (0,01–50 Hz bei 0…100 %)
 - SEQ T: löst nur bei den Zielen Notes oder Pitch eigene Noten aus; die
   Step-Werte steuern die Pitch-Offsets (±24 Halbtöne bei Amount 100 %), die

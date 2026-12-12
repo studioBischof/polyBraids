@@ -1,10 +1,14 @@
 # polyBraids
 
-A polyphonic VST3 instrument for Windows that pairs the **Braids** macro oscillator
-from Mutable Instruments with the **Surge** filter models (K35 ladder, vintage
-ladder, OB-Xd 12/24 dB, HP and BP variants).
+A polyphonic VST3 instrument for Windows that pairs the **Braids** macro
+oscillator from Mutable Instruments with the **Surge** filter models (K35
+ladder, vintage ladder, OB-Xd 12/24 dB, HP, BP and notch variants) and a
+complete master FX chain: convolution IR, mid/side compressor and tape
+saturation with wow/flutter.
 
-This synth is work in progress and gets more features as I design more presets. I always wanted an Ambika-like VST with Braids in polyphony and used to design complicated setups in cardinal. Now it is much easier and with some good room IR, stereo compressor and tape sim behind it it sounds superb.
+Version 1.0 adds the master FX section with its own overlay, a 10-slot
+modulation matrix, additional envelope/LFO modulation sources and the final UI
+polish.
 
 ![polyBraids](docs/screenshot-light.png)
 
@@ -36,12 +40,25 @@ This synth is work in progress and gets more features as I design more presets. 
   S&H, random smooth), a continuous curve for saw and triangle, free rate or
   host-synced divisions from 128/1 to 1/128, delay,
   fade in/out, mono mode and a free-running mode
-- 5-slot modulation matrix (alphabetically sorted lists): mod wheel, velocity,
-  aftertouch, LFO1/LFO2, amp/filter/aux envelope, random, sequencer and SeqT
-  step notes, routed to amp, filter, pitch, timbre, pan, detune, LFO rates
-  (LFOR1/LFOR2) and more
+- **10-slot modulation matrix** (alphabetically sorted lists): mod wheel,
+  velocity, aftertouch, LFO1/LFO2 plus their half/quarter-rate variants
+  (`LFO1/2`, `LFO1/4`, `LFO2/2`, `LFO2/4`), amp/filter/aux envelope, random,
+  sequencer and SeqT step notes, routed to amp, filter, pitch, timbre, pan,
+  detune, LFO rates and more
 - Step sequencer with SeqT note mode and optional host transport/BPM sync;
   step values 0-100 %
+
+**Master FX**
+- **IR** convolution with 565 ms stereo IR, Pre-Delay, Low Cut and Mix
+  (IR selection is prepared for a later IR list)
+- **Compressor** in mid/side mode with separate threshold, ratio, attack,
+  release and makeup for both halves
+- **Tape** with drive, saturation, bias, input/output gain, 30/15 IPS loss
+  filter and wow/flutter (free or tempo-synced)
+- Independent IR/compressor/tape switches plus a master bypass; the complete
+  chain is edited in its own **MASTER FX CHAIN** overlay
+- Saturation 0 bypasses the hysteresis cleanly; the IPS tone shelf and DC
+  blocker follow the active tape settings
 
 **Voices**
 - 1-24 voices, pan spread, voice phase, steal mode
@@ -52,13 +69,17 @@ This synth is work in progress and gets more features as I design more presets. 
 - Three themes: light (Atari style, default), inverse and dark
 - Value display: hidden or while dragging; holding Shift or the right mouse
   button during a drag always reveals the value
-- Preset browser with save/save as, undo/redo, resizable UI with "Size" button
-- Scope with a random cursive welcome animation before the first note
-- Rescan and Open Folder live in the settings overlay under FOLDER
+- Preset browser with save/save as and undo/redo; **Init** is always pinned to
+  the top of the list
+- Resizable UI with keyboard shortcut, scope with a random cursive welcome
+  animation before the first note
+- Settings overlay with theme, value-label mode, preset folder, rescan/open
+  folder, version, project link and the open-source credits
+- Dedicated **MASTER FX CHAIN** overlay with all master FX controls
 
 ## Installation
 
-1. Download the latest `polyBraids-*.zip` from the
+1. Download `polyBraids-1.0.0-win64.zip` from the
    [releases](https://github.com/studioBischof/polyBraids/releases) page.
 2. Unzip it and copy the `polyBraids.vst3` folder to
    `C:\Program Files\Common Files\VST3`.
@@ -85,7 +106,10 @@ Teenytiny · Telephone_Sines
 4. Select a preset from the dropdown; the ◀ ▶ buttons step through the bank.
 
 Presets only contain sound parameters — theme and value-label settings stay
-untouched when you load one.
+untouched when you load one. The factory presets ship with a common master FX
+setting and the master FX chain switched off, so you can audition them clean
+and enable the chain when it fits. **Init** is always kept at the top of the
+preset list.
 
 ## User interface
 
@@ -93,9 +117,9 @@ The layout is data driven: every section of the interface is described by one
 JSON file in `Documents\polyBraids\ui` (for example `filter.json` or
 `macroOsc.json`). If a file is missing it is recreated from the built-in
 defaults on the next start; a section file with an older schema version is
-rewritten automatically. **Reload UI** in the GUI options re-reads
-`voices.json` without restarting the plugin; the other section files are
-applied on the next plugin load.
+rewritten automatically. Section files are read when the plugin is loaded;
+after editing them, reload the plugin (or restart the DAW) to apply the new
+layout.
 
 Section files are plain layout data (order, heights, captions, parameter ids);
 the theme and the value-label mode belong to the plugin state and are not part
@@ -142,10 +166,24 @@ see [docs/performance-de.md](docs/performance-de.md)).
 
 ## Documentation
 
+- [Changelog](CHANGELOG.md) – release history and 1.0 highlights
 - [Development log (German)](docs/development-de.md) – feature history and design decisions
+- [Project status (German)](docs/status.md) – current implementation state
 - [GUI design notes (German)](docs/gui_vorschlag_umsetzung.md)
 - [CPU analysis (German)](docs/performance-de.md) – 24-voice/unison CPU measurements and optimization assessment
 - `docs/design/Layout_polyBraids_Lunacy.free` – editable layout file
+
+## Credits
+
+polyBraids is built on open-source work. The in-app settings overlay lists
+these projects under **THANKS TO THE OPEN SOURCE FROM**:
+
+- **JUCE 8** — AGPLv3 / commercial JUCE licence
+- **Mutable Instruments Braids & stmlib** — MIT
+- **Surge Synth Team sst-filters & sst-basic-blocks** — GPLv3
+- **Jatin Chowdhury — ChowTape / AnalogTapeModel** — GPLv3
+
+See [NOTICE.md](NOTICE.md) for versions, source links and license details.
 
 ## License
 

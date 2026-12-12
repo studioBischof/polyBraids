@@ -90,20 +90,19 @@ Presets are stored in `Documents\polyBraids\Presets`.
 
 ## Presets
 
-A factory bank is included in [`presets/`](presets) (also shipped as
-`polyBraids-presets.zip` with the release):
+The factory bank in [`presets/`](presets) is embedded in the plugin. On first
+start — or whenever `Documents\polyBraids\Presets` is empty — polyBraids
+installs it automatically. An existing preset folder is never overwritten, so
+your own presets and edits are safe.
 
 Chip Cymbals · Dirty Pulse · Epic Saw Pad · Feierabend · Floating ·
 High Modem Sounds · Ice Christals · Init · Ladder Brass · LFO_Plucks ·
 LFO_Plucks_Longer · Random Hold · Random Hold 2 · Rings · Saw Pad · Sphere ·
 Teenytiny · Telephone_Sines
 
-### Installing the presets
-
-1. Unzip `polyBraids-presets.zip` (or copy the `.xml` files from `presets/`).
-2. Put them into `Documents\polyBraids\Presets`.
-3. Open polyBraids, then use **Rescan** in the settings overlay under FOLDER.
-4. Select a preset from the dropdown; the ◀ ▶ buttons step through the bank.
+If you ever need to restore the factory bank, delete or rename
+`Documents\polyBraids\Presets` and reopen the plugin; it will be recreated from
+the built-in bank.
 
 Presets only contain sound parameters — theme and value-label settings stay
 untouched when you load one. The factory presets ship with a common master FX

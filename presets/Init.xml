@@ -62,7 +62,7 @@
   <PARAM id="masterFxEnabled" value="0.0"/>
   <PARAM id="irMix" value="15.0"/>
   <PARAM id="irPreDelay" value="15.0"/>
-  <PARAM id="irLowCut" value="180.0"/>
+  <PARAM id="irLowCut" value="53.0"/>
   <PARAM id="compThrMid" value="-20.0"/>
   <PARAM id="compRatioMid" value="2.0"/>
   <PARAM id="compAttackMid" value="15.0"/>
@@ -71,7 +71,7 @@
   <PARAM id="compRatioSide" value="3.0"/>
   <PARAM id="compAttackSide" value="12.0"/>
   <PARAM id="compReleaseSide" value="400.0"/>
-  <PARAM id="compMakeupMid" value="6.0"/>
+  <PARAM id="compMakeupMid" value="1.1"/>
   <PARAM id="compMakeupSide" value="0.0"/>
   <PARAM id="tapeDrive" value="0.2"/>
   <PARAM id="tapeSaturation" value="0.25"/>

@@ -2380,19 +2380,32 @@ void MacroSixEditor::resized()
     // No caption: the slider sits at the same height as the header buttons.
     masterTitle.setVisible(false);
 
-    if (masterVolume != nullptr)
-        masterVolume->setBounds(952, 17, 196, 46);
+    // Header geometry shared with the columns below: the master FX chain ends
+    // with the LFO column, and the master volume starts with the VOICES column.
+    constexpr int lfoColumnX = 738;      // same x as the LFO section
+    constexpr int voicesColumnX = 978;   // same x as the VOICES section
+    constexpr int sectionWidth = 224;
+    constexpr int settingsX = 1174;
 
-    // [bar] ER (knob) > Comp > Tape ... — the master FX chain section, left
-    // aligned with the LFO section and shortened so the master volume keeps its
-    // original position and length.
+    // A horizontal MacroSixKnob draws its track 13 px inside its bounds (2 px
+    // component padding + 11 px thumb radius). Offset the control so the
+    // visible track starts exactly at the VOICES frame edge.
+    constexpr int sliderTrackInset = 13;
+    constexpr int masterSliderWidth = 196;
+
+    if (masterVolume != nullptr)
+        masterVolume->setBounds(voicesColumnX - sliderTrackInset, 17,
+                                masterSliderWidth, 46);
+
+    // [bar] ER (knob) > Comp > Tape ... — the master FX chain section, matching
+    // the LFO section's width.
     {
-        constexpr int fxLeft = 738;   // same x as the LFO section
-        constexpr int fxWidth = 207;  // ends before the master volume
+        constexpr int fxLeft = lfoColumnX;
+        constexpr int fxWidth = sectionWidth;
         constexpr int fxY = 18;
         constexpr int fxHeight = 28;
-        constexpr int fxGap = 2;
         constexpr int frameInsetX = 5;
+        constexpr int tapeEditGap = 2;
         constexpr int fxRight = fxLeft + fxWidth - frameInsetX;
         constexpr int editWidth = 24;
         constexpr int tapeWidth = 38;
@@ -2400,33 +2413,51 @@ void MacroSixEditor::resized()
         constexpr int erWidth = 22;
         constexpr int arrowWidth = 11;
         constexpr int mixWidth = 24;
-        constexpr int masterWidth = 10;
+        // Same bar width and x position as the mod-matrix row switches.
+        constexpr int modSwitchInsetX = 12;
+        constexpr int masterWidth = 6;
 
-        int x = fxRight;
+        // Tape and the edit button keep their existing spacing on the right.
+        const int tapeX = fxRight - editWidth - tapeEditGap - tapeWidth;
+        fxEditButton.setBounds(fxRight - editWidth, fxY, editWidth, fxHeight);
+        tapeButton.setBounds(tapeX, fxY, tapeWidth, fxHeight);
 
-        auto placeFx = [&x, fxY, fxHeight, fxGap](juce::Component& comp, int width)
+        // The chain switch lines up with the mod-matrix row switches. ER to
+        // Tape then use the remaining width with equal gaps.
+        const int switchX = fxLeft + modSwitchInsetX;
+        masterFxSwitch.setBounds(switchX, fxY, masterWidth, fxHeight);
+
+        const int chainX = switchX + masterWidth;
+        constexpr int itemWidth = erWidth + mixWidth + arrowWidth + compWidth
+                                  + arrowWidth;
+        constexpr int gapCount = 6; // switch, ER, mix, >, Comp, > -> Tape
+        const int freeSpace = tapeX - chainX - itemWidth;
+        const int gapBase = freeSpace / gapCount;
+        const int gapExtra = freeSpace % gapCount;
+        int gapIndex = 0;
+
+        int x = chainX;
+
+        auto nextGap = [&] { return gapBase + (gapIndex++ < gapExtra ? 1 : 0); };
+        auto placeFx = [&](juce::Component& comp, int width)
         {
-            x -= width;
+            x += nextGap();
             comp.setBounds(x, fxY, width, fxHeight);
-            x -= fxGap;
+            x += width;
         };
 
-        placeFx(fxEditButton, editWidth);
-        placeFx(tapeButton, tapeWidth);
-        placeFx(fxChainArrow2, arrowWidth);
-        placeFx(compButton, compWidth);
-        placeFx(fxChainArrow1, arrowWidth);
+        placeFx(erButton, erWidth);
 
-        // The knob circle needs a square-ish cell; centre it on the row and
-        // tuck it close to the ER switch it belongs to.
-        x -= mixWidth;
+        // The knob circle needs a square-ish cell; centre it on the row.
+        x += nextGap();
         if (erMixKnob != nullptr)
             erMixKnob->setBounds(x, fxY + (fxHeight - mixWidth) / 2, mixWidth,
                                  mixWidth);
-        x -= fxGap;
+        x += mixWidth;
 
-        placeFx(erButton, erWidth);
-        placeFx(masterFxSwitch, masterWidth);
+        placeFx(fxChainArrow1, arrowWidth);
+        placeFx(compButton, compWidth);
+        placeFx(fxChainArrow2, arrowWidth);
 
         masterFxFrame.setBounds(fxLeft, fxY, fxWidth, fxHeight);
 
@@ -2436,12 +2467,18 @@ void MacroSixEditor::resized()
         masterFxDim.toFront(false);
     }
 
-    // The meter belongs to the master slider, so it sits right next to it.
-    if (levelMeter != nullptr)
-        levelMeter->setBounds(1140, 18, 14, 28);
+    // The meter belongs to the master slider. Centre it in the gap between the
+    // slider's visible track end and the settings button so the spacing matches
+    // on both sides.
+    const int trackRight = voicesColumnX - sliderTrackInset + masterSliderWidth
+                           - sliderTrackInset;
+    constexpr int meterWidth = 14;
+    const int meterGap = (settingsX - trackRight - meterWidth) / 2;
 
-    // Restore the original spacing: meter, then the settings button.
-    settingsButton.setBounds(1174, 18, 28, 28);
+    if (levelMeter != nullptr)
+        levelMeter->setBounds(trackRight + meterGap, 18, meterWidth, 28);
+
+    settingsButton.setBounds(settingsX, 18, 28, 28);
 
     // Undo/redo form their own block. They sit as far left as the mockup has
     // them (right after the subtitle, which ends at x = 208) so the preset
@@ -2552,7 +2589,8 @@ void MacroSixEditor::resized()
 
     if (lfoSection != nullptr)
     {
-        lfoSection->layout({ 738, 64, 224, lfoSection->getSpec().height });
+        lfoSection->layout({ lfoColumnX, 64, sectionWidth,
+                             lfoSection->getSpec().height });
 
         if (auto* rate = lfoSection->getControlForParameter("lfoRate"))
             if (lfoDivisionKnob != nullptr)
@@ -2561,7 +2599,8 @@ void MacroSixEditor::resized()
 
     if (lfo2Section != nullptr)
     {
-        lfo2Section->layout({ 738, 64, 224, lfo2Section->getSpec().height });
+        lfo2Section->layout({ lfoColumnX, 64, sectionWidth,
+                              lfo2Section->getSpec().height });
 
         if (auto* rate = lfo2Section->getControlForParameter("lfo2Rate"))
             if (lfo2DivisionKnob != nullptr)
@@ -2569,15 +2608,19 @@ void MacroSixEditor::resized()
     }
 
     if (modMatrixSection != nullptr)
-        modMatrixSection->layout({ 738, 394, 224, modMatrixSection->getSpec().height });
+        modMatrixSection->layout({ lfoColumnX, 394, sectionWidth,
+                                   modMatrixSection->getSpec().height });
 
     // ---- Column 5: voices, hold, amp ----
     if (voicesSection != nullptr)
-        voicesSection->layout({ 978, 64, 224, voicesSection->getSpec().height });
+        voicesSection->layout({ voicesColumnX, 64, sectionWidth,
+                                voicesSection->getSpec().height });
 
     if (voiceHoldSection != nullptr)
-        voiceHoldSection->layout({ 978, 366, 224, voiceHoldSection->getSpec().height });
+        voiceHoldSection->layout({ voicesColumnX, 366, sectionWidth,
+                                   voiceHoldSection->getSpec().height });
 
     if (ampSection != nullptr)
-        ampSection->layout({ 978, 548, 224, ampSection->getSpec().height });
+        ampSection->layout({ voicesColumnX, 548, sectionWidth,
+                             ampSection->getSpec().height });
 }

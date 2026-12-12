@@ -1,6 +1,6 @@
 # polyBraids — Projektstand & Übergabe
 
-Stand: 12.12.2026 · **Version 1.0.0**. Alle Änderungen sind **gebaut und deployed** (`../VST3/polyBraids.vst3`).
+Stand: 13.12.2026 · **Version 1.0.1**. Alle Änderungen sind **gebaut und deployed** (`../VST3/polyBraids.vst3`).
 
 ## Projekt
 
@@ -37,7 +37,7 @@ Stimmen-Mix → Amp (sauberer Lineargain, ampVolume 0…2, Default 1.0)
 | `irEnabled` / `compEnabled` / `tapeEnabled` | bool, **true** |
 | `irMix` | 0…50 %, **10** (Schritt 0,5, max. 50 % Wet) |
 | `irPreDelay` | 0…50 ms, **15** (Pre-Delay, nur Wet-Pfad) |
-| `irLowCut` | 20…1000 Hz (log), **180** Hz (2-pol. Hochpass, nur Wet-Pfad) |
+| `irLowCut` | 20…1000 Hz (log), **53** Hz (2-pol. Hochpass, nur Wet-Pfad) |
 | `compThrMid` | **−15.9** dB |
 | `compRatioMid` | **5.1** |
 | `compAttackMid` | **20.8** ms |
@@ -46,7 +46,7 @@ Stimmen-Mix → Amp (sauberer Lineargain, ampVolume 0…2, Default 1.0)
 | `compRatioSide` | **3.0** |
 | `compAttackSide` | **15.8** ms |
 | `compReleaseSide` | **805** ms |
-| `compMakeupMid` | −12…+24 dB, **6** |
+| `compMakeupMid` | −12…+24 dB, **1.1** |
 | `compMakeupSide` | −12…+24 dB, **0** |
 | `tapeDrive` | **0.5** (ChowTape-Default, levelneutral) |
 | `tapeSaturation` | **0.25** |

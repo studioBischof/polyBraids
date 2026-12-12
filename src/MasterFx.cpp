@@ -249,7 +249,7 @@ void MasterFxChain::prepare(double sampleRate, int samplesPerBlock)
 
     irLowCutSmooth.reset(sampleRate, 0.02);
     irLowCutSmooth.setCurrentAndTargetValue(
-        juce::jlimit(20.0f, 1000.0f, readParam(apvts, "irLowCut", 180.0f)));
+        juce::jlimit(20.0f, 1000.0f, readParam(apvts, "irLowCut", 53.0f)));
 
     // Fresh instances clear any stale filter state.
     irLowCutFilter[0] = juce::dsp::IIR::Filter<float>();
@@ -261,7 +261,7 @@ void MasterFxChain::prepare(double sampleRate, int samplesPerBlock)
 
     compMakeupMidSmooth.reset(sampleRate, 0.02);
     compMakeupMidSmooth.setCurrentAndTargetValue(juce::jlimit(
-        -12.0f, 24.0f, readParam(apvts, "compMakeupMid", 6.0f)));
+        -12.0f, 24.0f, readParam(apvts, "compMakeupMid", 1.1f)));
     compMakeupSideSmooth.reset(sampleRate, 0.02);
     compMakeupSideSmooth.setCurrentAndTargetValue(juce::jlimit(
         -12.0f, 24.0f, readParam(apvts, "compMakeupSide", 0.0f)));
@@ -377,7 +377,7 @@ void MasterFxChain::reset()
     dcBlockState[0] = 0.0;
     dcBlockState[1] = 0.0;
     compMakeupMidSmooth.setCurrentAndTargetValue(juce::jlimit(
-        -12.0f, 24.0f, readParam(apvts, "compMakeupMid", 6.0f)));
+        -12.0f, 24.0f, readParam(apvts, "compMakeupMid", 1.1f)));
     compMakeupSideSmooth.setCurrentAndTargetValue(juce::jlimit(
         -12.0f, 24.0f, readParam(apvts, "compMakeupSide", 0.0f)));
     compEnableSmooth.reset(currentSampleRate, 0.02);
@@ -551,7 +551,7 @@ void MasterFxChain::processIr(juce::AudioBuffer<float>& buffer, int numSamples,
         juce::jlimit(0.0f, 50.0f, readParam(apvts, "irPreDelay", 15.0f))
         * (float)currentSampleRate / 1000.0f);
     irLowCutSmooth.setTargetValue(
-        juce::jlimit(20.0f, 1000.0f, readParam(apvts, "irLowCut", 180.0f)));
+        juce::jlimit(20.0f, 1000.0f, readParam(apvts, "irLowCut", 53.0f)));
 
     if (!irAvailable)
     {
@@ -666,7 +666,7 @@ void MasterFxChain::processCompressor(juce::AudioBuffer<float>& buffer,
     wasCompEnabled = enabled;
 
     const float makeupMidDb =
-        juce::jlimit(-12.0f, 24.0f, readParam(apvts, "compMakeupMid", 6.0f));
+        juce::jlimit(-12.0f, 24.0f, readParam(apvts, "compMakeupMid", 1.1f));
     const float makeupSideDb =
         juce::jlimit(-12.0f, 24.0f, readParam(apvts, "compMakeupSide", 0.0f));
 

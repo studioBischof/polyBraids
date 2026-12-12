@@ -155,7 +155,7 @@ Wert-Anzeige (12.12.2026): `irPreDelay` eine Nachkommastelle + „ ms“,
 `irLowCut` ganzzahlig + „ Hz“, `irMix` ganzzahlig + „ %“ — über
 `MacroSixSlider::setValueSuffix` in `shared/ui/PolyWidgets.h`, gilt auch für den
 kleinen Mix-Knopf der Titelzeile. Defaults: Pre-Delay **15 ms**,
-Low Cut **180 Hz**, Mix **10 %**, Mid Makeup **+6 dB**.
+Low Cut **53 Hz**, Mix **10 %**, Mid Makeup **+1.1 dB**.
 `tapeOutGain` läuft intern von −5…+35 dB (Default 15), zeigt aber **−20…+20 dB
 um 0** an (`setDisplayOffset(-15)`), Center/Marker/Doppelklick bei 0 dB.
 

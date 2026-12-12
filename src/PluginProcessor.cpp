@@ -807,7 +807,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout MacroSixAudioProcessor::crea
     auto irLowCutRange = juce::NormalisableRange<float>(20.0f, 1000.0f, 0.0f);
     irLowCutRange.setSkewForCentre(150.0f);
     layout.add(std::make_unique<juce::AudioParameterFloat>(
-        juce::ParameterID{"irLowCut", 1}, "IR Low Cut", irLowCutRange, 180.0f));
+        juce::ParameterID{"irLowCut", 1}, "IR Low Cut", irLowCutRange, 53.0f));
 
     // Compressor (mid/side).
     layout.add(std::make_unique<juce::AudioParameterFloat>(
@@ -844,7 +844,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout MacroSixAudioProcessor::crea
 
     layout.add(std::make_unique<juce::AudioParameterFloat>(
         juce::ParameterID{"compMakeupMid", 1}, "Comp Mid Makeup",
-        juce::NormalisableRange<float>(-12.0f, 24.0f, 0.1f), 6.0f));
+        juce::NormalisableRange<float>(-12.0f, 24.0f, 0.1f), 1.1f));
 
     layout.add(std::make_unique<juce::AudioParameterFloat>(
         juce::ParameterID{"compMakeupSide", 1}, "Comp Side Makeup",

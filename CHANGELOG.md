@@ -1,6 +1,23 @@
 # Changelog
 
-## 1.0.0 — 2026-12-12
+## 1.0.1 - 2026-12-13
+
+### Interface
+
+- The master FX chain now ends flush with the LFO column, and the master
+  volume starts at the VOICES column.
+- The level meter sits with equal spacing between the master volume track and
+  the settings button.
+- Inside the master FX chain, the bypass switch aligns with the mod-matrix
+  switches; ER to TAPE are evenly distributed and the Tape-to-overlay spacing
+  is unchanged.
+
+### Presets & defaults
+
+- IR Low Cut default changed from 180 Hz to 53 Hz.
+- Compressor mid makeup default changed from +6 dB to +1.1 dB.
+
+## 1.0.0 - 2026-12-12
 
 First feature-complete release.
 

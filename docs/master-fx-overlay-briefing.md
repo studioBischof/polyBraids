@@ -323,7 +323,8 @@ Prinzip wie die Hauptseite: **gleicher Skalenfaktor**
 4. Bedienung: IPS-Toggle wechselt `tapeSpeed` klickfrei (bestehender Crossfade),
    Sync swappt Rate↔Division, Attachments synchron zur Titelzeile,
    Value-in-Label/Shift/Rechtsklick/Doppelklick unverändert, Presets laden korrekt.
-5. Hauptseite: FX-Rahmen bündig mit der LFO-Sektion, ohne „MASTER-FX“-Caption;
+5. Hauptseite: FX-Rahmen links bündig mit der LFO-Sektion (x=738, Breite 207),
+   ohne „MASTER-FX"-Caption; Master-Volume/Meter/Settings unverändert;
    ampVolume-Knob grau; Haupt-Meter unverändert.
 6. Chain-Text §9: Titelzeile ER/COMP/TAPE und Overlay-Chain ER/COMP/TAPE
    in regular (kein Bold), aktiv nur Unterstrich, inaktiv `dimText`;

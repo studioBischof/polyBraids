@@ -10,7 +10,7 @@ Version 1.0 adds the master FX section with its own overlay, a 10-slot
 modulation matrix, additional envelope/LFO modulation sources and the final UI
 polish.
 
-![polyBraids](docs/screenshot-light.png)
+![polyBraids](docs/screenshot-1.0.png)
 
 ## Features
 

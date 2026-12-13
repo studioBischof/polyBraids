@@ -9,9 +9,11 @@ saturation with wow/flutter.
 Version 1.0 adds the master FX section with its own overlay, a 10-slot
 modulation matrix, additional envelope/LFO modulation sources and the final UI
 polish. Version 1.0.3 adds a reset button for the theme styling and makes the
-theme sliders update smoothly.
+theme sliders update smoothly. Version 1.0.4 aligns the filter levels (BP
+makeup and paraphonic gain), formats parameter values consistently and ships
+the current user preset bank.
 
-![polyBraids](docs/screenshot-1.0.png)
+![polyBraids](docs/screenshot-dark.png)
 
 ## Features
 
@@ -105,7 +107,7 @@ GUI style and theme persist globally in
 
 ## Installation
 
-1. Download `polyBraids-1.0.3-win64.zip` from the
+1. Download `polyBraids-1.0.4-win64.zip` from the
    [releases](https://github.com/studioBischof/polyBraids/releases) page.
 2. Unzip it and copy the `polyBraids.vst3` folder to
    `C:\Program Files\Common Files\VST3`.

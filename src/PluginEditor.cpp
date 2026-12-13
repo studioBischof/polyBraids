@@ -1290,6 +1290,22 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
                                               tintHue, nullptr);
             setTheme(currentTheme, false);
         };
+    settingsOverlay->onResetStyle = [this]
+    {
+        // Drop the per-theme overrides so setTheme() falls back to the
+        // palette defaults the plugin shipped with.
+        const auto suffix = juce::String(currentTheme);
+
+        for (const char* name : { "textBrightness", "textSaturation",
+                                  "textTint", "backdropBrightness",
+                                  "backdropSaturation", "backdropTint" })
+            processor.apvts.state.removeProperty(juce::String(name) + suffix,
+                                                 nullptr);
+
+        // setTheme() marks the state dirty; the timer writes gui-state.json,
+        // so the reset survives a restart.
+        setTheme(currentTheme, false);
+    };
     settingsOverlay->onNumbersModeSelected =
         [this](int mode) { setNumbersMode(mode, true); };
     settingsOverlay->onClose = [this]
@@ -1370,6 +1386,13 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
         processor.apvts.state.getProperty("preset", "").toString();
 }
 
+MacroSixEditor::~MacroSixEditor()
+{
+    // Flush a style change that happened right before the editor closed.
+    if (guiStateDirty)
+        persistGuiState();
+}
+
 void MacroSixEditor::toggleTheme()
 {
     setTheme((currentTheme + 1) % polytheme::themeCount(), true);
@@ -1429,9 +1452,10 @@ void MacroSixEditor::setTheme(int index, bool saveToState)
 
     applyTheme();
 
-    // Theme changes and style-slider edits both land here, so the global file
-    // is always up to date when the editor closes (last writer wins).
-    persistGuiState();
+    // Theme changes and style-slider edits both land here. The file write is
+    // deferred to the timer so dragging a colour slider does not hit the disk
+    // on every step.
+    guiStateDirty = true;
 }
 
 void MacroSixEditor::applyTheme()
@@ -2200,6 +2224,14 @@ void MacroSixEditor::timerCallback()
         }
 
     updateHistoryButtons();
+
+    // Style changes mark the state dirty and are written at most every timer
+    // tick instead of once per slider step.
+    if (guiStateDirty)
+    {
+        guiStateDirty = false;
+        persistGuiState();
+    }
 }
 
 void MacroSixEditor::updateHistoryButtons()

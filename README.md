@@ -8,7 +8,8 @@ saturation with wow/flutter.
 
 Version 1.0 adds the master FX section with its own overlay, a 10-slot
 modulation matrix, additional envelope/LFO modulation sources and the final UI
-polish.
+polish. Version 1.0.3 adds a reset button for the theme styling and makes the
+theme sliders update smoothly.
 
 ![polyBraids](docs/screenshot-1.0.png)
 
@@ -95,13 +96,16 @@ colours can be styled independently in the settings overlay:
 - Double-click a slider to reset it to the theme default, hold Shift or the
   right mouse button for fine adjustment, and the current value replaces the
   slider title while dragging.
+- **Reset** below the sliders restores the current theme's text and background
+  styling to its palette defaults in one click. Theme adjustments are saved
+  separately from presets and never travel with a preset file.
 
 GUI style and theme persist globally in
 `Documents\polyBraids\ui\gui-state.json`, independent of the DAW project.
 
 ## Installation
 
-1. Download `polyBraids-1.0.2-win64.zip` from the
+1. Download `polyBraids-1.0.3-win64.zip` from the
    [releases](https://github.com/studioBischof/polyBraids/releases) page.
 2. Unzip it and copy the `polyBraids.vst3` folder to
    `C:\Program Files\Common Files\VST3`.

@@ -63,7 +63,7 @@ class MacroSixEditor : public juce::AudioProcessorEditor, private juce::Timer
 {
 public:
     explicit MacroSixEditor(MacroSixAudioProcessor&);
-    ~MacroSixEditor() override = default;
+    ~MacroSixEditor() override;
 
     void paint(juce::Graphics&) override;
     void resized() override;
@@ -119,6 +119,7 @@ private:
     LogoLabel subtitleLabel;
     int currentTheme = 0;
     int numbersMode = 1;
+    bool guiStateDirty = false;
     bool hostStateSeen = false;
     juce::String lastPresetProperty;
     int presetLoadGeneration = 0;

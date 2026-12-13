@@ -1,6 +1,17 @@
 # polyBraids — Projektstand & Übergabe
 
-Stand: 13.12.2026 · **Version 1.0.1**. Alle Änderungen sind **gebaut und deployed** (`../VST3/polyBraids.vst3`).
+Stand: 13.12.2026 · **Version 1.0.3**. Alle Änderungen sind **gebaut und deployed** (`../VST3/polyBraids.vst3`).
+
+## Seit 1.0.2 (Release 1.0.3)
+
+- **Reset** unter den sechs Theme-Reglern (rechts bündig mit „While Dragging",
+  links der Hinweis „Theme adjustments are saved separately from the presets."):
+  entfernt die gespeicherten Style-Keys des aktuellen Themes, sodass
+  `setTheme()` wieder die Palette-Defaults verwendet.
+- **Flüssigere Theme-Regler**: `GuiSettingsOverlay` bündelt Slider-Schritte und
+  restyled höchstens ~60×/s; der aktiv gezogene Regler wird nicht
+  zurückgeschrieben. `gui-state.json` wird nur noch pro 150-ms-Timer-Tick und
+  beim Editor-Schließen geschrieben (vorher pro Slider-Schritt).
 
 ## Projekt
 

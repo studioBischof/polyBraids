@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <PARAMETERS ladderOrder="2" lfoShapeOrder="2" preset="High Modem Sounds.xml"
-            harmonicsOrder="2" timbreOrder="2" envModeOrder="3">
+            harmonicsOrder="2" timbreOrder="2" envModeOrder="3" oscTriggerOrder="2"
+            modMatrixOrder="17" levelPercentOrder="2" lfoDivisionOrder="2"
+            filterTypeOrder="2" irMixOrder="2">
   <PARAM id="ampAttack" value="0.00390625"/>
   <PARAM id="ampDecay" value="1.025562286376953"/>
   <PARAM id="ampRelease" value="0.00390625"/>
-  <PARAM id="ampSustain" value="1.0"/>
+  <PARAM id="ampSustain" value="100.0"/>
   <PARAM id="color" value="0.2040000110864639"/>
   <PARAM id="cutoff" value="20000.0"/>
   <PARAM id="drive" value="24.0"/>
@@ -13,12 +15,12 @@
   <PARAM id="filterAttack" value="0.00390625"/>
   <PARAM id="filterDecay" value="0.6647432446479797"/>
   <PARAM id="filterEnvAmount" value="0.5240000486373901"/>
-  <PARAM id="filterMode" value="0.0"/>
+  <PARAM id="filterMode" value="1.0"/>
   <PARAM id="filterRelease" value="0.00390625"/>
   <PARAM id="filterSubtype" value="2.0"/>
-  <PARAM id="filterSustain" value="0.2070000171661377"/>
+  <PARAM id="filterSustain" value="20.0"/>
   <PARAM id="filterType" value="1.0"/>
-  <PARAM id="gain" value="-8.399997711181641"/>
+  <PARAM id="gain" value="-4.599998474121094"/>
   <PARAM id="keytrack" value="1.0"/>
   <PARAM id="ladderSubtype" value="0.0"/>
   <PARAM id="lfoAmount" value="0.0"/>
@@ -28,8 +30,8 @@
   <PARAM id="lfoRate" value="2.701000213623047"/>
   <PARAM id="lfoShape" value="3.0"/>
   <PARAM id="mod1Amount" value="38.0"/>
-  <PARAM id="mod1Dest" value="12.0"/>
-  <PARAM id="mod1Source" value="4.0"/>
+  <PARAM id="mod1Dest" value="29.0"/>
+  <PARAM id="mod1Source" value="7.0"/>
   <PARAM id="mod2Amount" value="0.0"/>
   <PARAM id="mod2Dest" value="0.0"/>
   <PARAM id="mod2Source" value="0.0"/>
@@ -51,19 +53,23 @@
   <PARAM id="voiceCount" value="12.0"/>
   <PARAM id="velocityToAmp" value="1.0"/>
   <PARAM id="lfoToAmp" value="0.0"/>
-  <PARAM id="oscTrigger" value="0.0"/>
+  <PARAM id="oscTrigger" value="1.0"/>
   <PARAM id="harmonics" value="-1.0"/>
   <PARAM id="morph" value="-1.0"/>
   <PARAM id="noise" value="0.0"/>
   <PARAM id="latch" value="0.0"/>
-  <PARAM id="tuning" value="0.0"/>
+  <PARAM id="tuning" value="2.0"/>
   <PARAM id="lfoSync" value="0.0"/>
-  <PARAM id="lfoDivision" value="5.0"/>
-  <PARAM id="irEnabled" value="1.0"/>
-  <PARAM id="compEnabled" value="1.0"/>
+  <PARAM id="lfoDivision" value="9.0"/>
+  <PARAM id="fineTuning" value="0.0"/>
+  <PARAM id="latchKill" value="0.0"/>
+  <PARAM id="lfoDelay" value="0.0"/>
+  <PARAM id="ampEnvMode" value="0.0"/>
+  <PARAM id="irEnabled" value="0.0"/>
+  <PARAM id="compEnabled" value="0.0"/>
   <PARAM id="tapeEnabled" value="1.0"/>
-  <PARAM id="masterFxEnabled" value="0.0"/>
-  <PARAM id="irMix" value="15.0"/>
+  <PARAM id="masterFxEnabled" value="1.0"/>
+  <PARAM id="irMix" value="10.0"/>
   <PARAM id="irPreDelay" value="15.0"/>
   <PARAM id="irLowCut" value="180.0"/>
   <PARAM id="compThrMid" value="-20.0"/>
@@ -92,4 +98,84 @@
   <PARAM id="flutterRate" value="1.0"/>
   <PARAM id="flutterDivision" value="10.0"/>
   <PARAM id="flutterSync" value="0.0"/>
+  <PARAM id="diodeSubtype" value="3.0"/>
+  <PARAM id="auxAttack" value="0.004000000655651093"/>
+  <PARAM id="auxDecay" value="0.4279997944831848"/>
+  <PARAM id="auxSustain" value="30.70000076293945"/>
+  <PARAM id="auxRelease" value="0.2040000259876251"/>
+  <PARAM id="filterAttackCurve" value="0.0"/>
+  <PARAM id="filterDecayCurve" value="0.0"/>
+  <PARAM id="filterReleaseCurve" value="0.0"/>
+  <PARAM id="ampAttackCurve" value="0.0"/>
+  <PARAM id="ampDecayCurve" value="0.0"/>
+  <PARAM id="ampReleaseCurve" value="0.0"/>
+  <PARAM id="auxAttackCurve" value="0.0"/>
+  <PARAM id="auxDecayCurve" value="0.0"/>
+  <PARAM id="auxReleaseCurve" value="0.0"/>
+  <PARAM id="lfoCurve" value="0.0"/>
+  <PARAM id="lfoRound" value="0.0"/>
+  <PARAM id="scopeLfo" value="0.0"/>
+  <PARAM id="lfoFree" value="0.0"/>
+  <PARAM id="lfo2Shape" value="0.0"/>
+  <PARAM id="lfo2Curve" value="0.0"/>
+  <PARAM id="lfo2Round" value="0.0"/>
+  <PARAM id="lfo2Mode" value="0.0"/>
+  <PARAM id="lfo2Rate" value="0.4200000166893005"/>
+  <PARAM id="lfo2Sync" value="0.0"/>
+  <PARAM id="lfo2Free" value="0.0"/>
+  <PARAM id="lfo2Division" value="9.0"/>
+  <PARAM id="lfo2Delay" value="0.0"/>
+  <PARAM id="lfo2Fade" value="0.5"/>
+  <PARAM id="lfo2FadeOut" value="0.0"/>
+  <PARAM id="lfo2Amount" value="0.0"/>
+  <PARAM id="lfo2ToAmp" value="0.0"/>
+  <PARAM id="unison" value="1.0"/>
+  <PARAM id="detune" value="0.0"/>
+  <PARAM id="auxEnvMode" value="0.0"/>
+  <PARAM id="mod1Enabled" value="1.0"/>
+  <PARAM id="mod2Enabled" value="1.0"/>
+  <PARAM id="mod3Enabled" value="1.0"/>
+  <PARAM id="mod4Enabled" value="1.0"/>
+  <PARAM id="mod5Enabled" value="1.0"/>
+  <PARAM id="mod5Source" value="0.0"/>
+  <PARAM id="mod5Dest" value="0.0"/>
+  <PARAM id="mod5Amount" value="0.0"/>
+  <PARAM id="mod6Enabled" value="1.0"/>
+  <PARAM id="mod6Source" value="0.0"/>
+  <PARAM id="mod6Dest" value="0.0"/>
+  <PARAM id="mod6Amount" value="0.0"/>
+  <PARAM id="mod7Enabled" value="1.0"/>
+  <PARAM id="mod7Source" value="0.0"/>
+  <PARAM id="mod7Dest" value="0.0"/>
+  <PARAM id="mod7Amount" value="0.0"/>
+  <PARAM id="mod8Enabled" value="1.0"/>
+  <PARAM id="mod8Source" value="0.0"/>
+  <PARAM id="mod8Dest" value="0.0"/>
+  <PARAM id="mod8Amount" value="0.0"/>
+  <PARAM id="mod9Enabled" value="1.0"/>
+  <PARAM id="mod9Source" value="0.0"/>
+  <PARAM id="mod9Dest" value="0.0"/>
+  <PARAM id="mod9Amount" value="0.0"/>
+  <PARAM id="mod10Enabled" value="1.0"/>
+  <PARAM id="mod10Source" value="0.0"/>
+  <PARAM id="mod10Dest" value="0.0"/>
+  <PARAM id="mod10Amount" value="0.0"/>
+  <PARAM id="ampVolume" value="1.0"/>
+  <PARAM id="glide" value="0.0"/>
+  <PARAM id="glideAlways" value="0.0"/>
+  <PARAM id="glideTime" value="0.1000000014901161"/>
+  <PARAM id="seqRate" value="2.0"/>
+  <PARAM id="seqRange" value="5.0"/>
+  <PARAM id="seqSync" value="0.0"/>
+  <PARAM id="seqDivision" value="9.0"/>
+  <PARAM id="seqStep1" value="50.0"/>
+  <PARAM id="seqStepOn1" value="1.0"/>
+  <PARAM id="seqStep2" value="50.0"/>
+  <PARAM id="seqStepOn2" value="1.0"/>
+  <PARAM id="seqStep3" value="50.0"/>
+  <PARAM id="seqStepOn3" value="1.0"/>
+  <PARAM id="seqStep4" value="50.0"/>
+  <PARAM id="seqStepOn4" value="1.0"/>
+  <PARAM id="seqStep5" value="50.0"/>
+  <PARAM id="seqStepOn5" value="1.0"/>
 </PARAMETERS>

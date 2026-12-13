@@ -51,7 +51,7 @@
   <PARAM id="mod4Source" value="0.0"/>
   <PARAM id="mod4Dest" value="0.0"/>
   <PARAM id="mod4Amount" value="0.0"/>
-  <PARAM id="gain" value="0.0"/>
+  <PARAM id="gain" value="-3.899997711181641"/>
   <PARAM id="spread" value="0.0"/>
   <PARAM id="noise" value="0.1130000352859497"/>
   <PARAM id="latch" value="0.0"/>

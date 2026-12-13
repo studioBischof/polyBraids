@@ -118,7 +118,7 @@
   <PARAM id="seqStepOn4" value="1.0"/>
   <PARAM id="seqStep5" value="50.0"/>
   <PARAM id="seqStepOn5" value="1.0"/>
-  <PARAM id="ampVolume" value="0.7600000500679016"/>
+  <PARAM id="ampVolume" value="0.7000000476837158"/>
   <PARAM id="irEnabled" value="0.0"/>
   <PARAM id="compEnabled" value="1.0"/>
   <PARAM id="tapeEnabled" value="1.0"/>
@@ -173,7 +173,7 @@
   <PARAM id="compMakeupMid" value="7.80000114440918"/>
   <PARAM id="compMakeupSide" value="0.0"/>
   <PARAM id="tapeInGain" value="0.0"/>
-  <PARAM id="tapeOutGain" value="9.0"/>
+  <PARAM id="tapeOutGain" value="6.5"/>
   <PARAM id="wowSync" value="0.0"/>
   <PARAM id="wowDivision" value="9.0"/>
   <PARAM id="wowVariance" value="0.0"/>

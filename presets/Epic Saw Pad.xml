@@ -76,7 +76,7 @@
   <PARAM id="tapeSaturation" value="0.25"/>
   <PARAM id="tapeBias" value="0.5"/>
   <PARAM id="tapeInGain" value="0.0"/>
-  <PARAM id="tapeOutGain" value="15.0"/>
+  <PARAM id="tapeOutGain" value="9.5"/>
   <PARAM id="tapeSpeed" value="1.0"/>
   <PARAM id="wowDepth" value="0.0"/>
   <PARAM id="wowRate" value="1.0"/>

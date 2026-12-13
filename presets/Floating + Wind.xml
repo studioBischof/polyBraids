@@ -6,7 +6,7 @@
   <PARAM id="shape" value="12.0"/>
   <PARAM id="timbre" value="0.465"/>
   <PARAM id="color" value="1.0"/>
-  <PARAM id="cutoff" value="37.32781982421875"/>
+  <PARAM id="cutoff" value="64.34430694580078"/>
   <PARAM id="resonance" value="0.0"/>
   <PARAM id="filterSubtype" value="2.0"/>
   <PARAM id="drive" value="23.0"/>
@@ -53,7 +53,7 @@
   <PARAM id="mod4Amount" value="0.0"/>
   <PARAM id="gain" value="-5.599998474121094"/>
   <PARAM id="spread" value="0.3999999761581421"/>
-  <PARAM id="noise" value="-0.04799997806549072"/>
+  <PARAM id="noise" value="-0.1559999883174896"/>
   <PARAM id="latch" value="0.0"/>
   <PARAM id="tuning" value="0.0"/>
   <PARAM id="lfoSync" value="0.0"/>

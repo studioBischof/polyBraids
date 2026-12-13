@@ -73,9 +73,9 @@
   <PARAM id="auxAttackCurve" value="0.0"/>
   <PARAM id="auxDecayCurve" value="0.0"/>
   <PARAM id="auxReleaseCurve" value="0.0"/>
-  <PARAM id="lfoCurve" value="0.0"/>
+  <PARAM id="lfoCurve" value="-1.0"/>
   <PARAM id="latchKill" value="0.0"/>
-  <PARAM id="scopeLfo" value="0.0"/>
+  <PARAM id="scopeLfo" value="1.0"/>
   <PARAM id="lfoFree" value="0.0"/>
   <PARAM id="lfoDelay" value="0.0"/>
   <PARAM id="lfo2Shape" value="0.0"/>

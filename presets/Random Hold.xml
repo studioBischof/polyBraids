@@ -10,7 +10,7 @@
   <PARAM id="ampSustain" value="100.0"/>
   <PARAM id="color" value="0.0"/>
   <PARAM id="cutoff" value="635.1284790039062"/>
-  <PARAM id="drive" value="75.0"/>
+  <PARAM id="drive" value="20.0"/>
   <PARAM id="envMode" value="0.0"/>
   <PARAM id="filterAttack" value="0.05118826776742935"/>
   <PARAM id="filterDecay" value="0.6647432446479797"/>
@@ -20,7 +20,7 @@
   <PARAM id="filterSubtype" value="0.0"/>
   <PARAM id="filterSustain" value="20.0"/>
   <PARAM id="filterType" value="7.0"/>
-  <PARAM id="gain" value="-18.20000076293945"/>
+  <PARAM id="gain" value="0.0"/>
   <PARAM id="keytrack" value="0.7110000848770142"/>
   <PARAM id="ladderSubtype" value="0.0"/>
   <PARAM id="lfoAmount" value="56.0"/>
@@ -160,7 +160,7 @@
   <PARAM id="mod10Source" value="0.0"/>
   <PARAM id="mod10Dest" value="0.0"/>
   <PARAM id="mod10Amount" value="0.0"/>
-  <PARAM id="ampVolume" value="1.0"/>
+  <PARAM id="ampVolume" value="0.1400000005960464"/>
   <PARAM id="glide" value="0.0"/>
   <PARAM id="glideAlways" value="0.0"/>
   <PARAM id="glideTime" value="0.1000000014901161"/>

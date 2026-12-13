@@ -51,7 +51,7 @@
   <PARAM id="mod4Source" value="0.0"/>
   <PARAM id="mod4Dest" value="0.0"/>
   <PARAM id="mod4Amount" value="0.0"/>
-  <PARAM id="gain" value="-7.099998474121094"/>
+  <PARAM id="gain" value="-2.399997711181641"/>
   <PARAM id="spread" value="0.0"/>
   <PARAM id="noise" value="0.0"/>
   <PARAM id="latch" value="0.0"/>
@@ -157,7 +157,7 @@
   <PARAM id="mod10Source" value="0.0"/>
   <PARAM id="mod10Dest" value="0.0"/>
   <PARAM id="mod10Amount" value="0.0"/>
-  <PARAM id="ampVolume" value="1.0"/>
+  <PARAM id="ampVolume" value="0.5"/>
   <PARAM id="glide" value="0.0"/>
   <PARAM id="glideAlways" value="0.0"/>
   <PARAM id="glideTime" value="0.1000000014901161"/>

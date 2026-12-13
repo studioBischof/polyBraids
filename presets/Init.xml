@@ -173,7 +173,7 @@
   <PARAM id="compMakeupMid" value="1.100000381469727"/>
   <PARAM id="compMakeupSide" value="0.0"/>
   <PARAM id="tapeInGain" value="0.0"/>
-  <PARAM id="tapeOutGain" value="22.5"/>
+  <PARAM id="tapeOutGain" value="15.0"/>
   <PARAM id="wowSync" value="0.0"/>
   <PARAM id="wowDivision" value="9.0"/>
   <PARAM id="wowVariance" value="0.0"/>

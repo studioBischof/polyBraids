@@ -73,13 +73,35 @@ polish.
   the top of the list
 - Resizable UI with keyboard shortcut, scope with a random cursive welcome
   animation before the first note
-- Settings overlay with theme, value-label mode, preset folder, rescan/open
-  folder, version, project link and the open-source credits
+- Settings overlay with theme, value-label mode, per-theme text/line/fill and
+  background tint, saturation & brightness, preset folder, rescan/open folder,
+  version, project link and the open-source credits
 - Dedicated **MASTER FX CHAIN** overlay with all master FX controls
+
+### GUI themes
+
+All three themes (Atari light, inverse, dark) share the layout, but their
+colours can be styled independently in the settings overlay:
+
+- **TEXT + LINES + FILLS** – hue (tint), saturation and brightness for labels,
+  section frames, slider greys and fills such as knob bodies, combo fields and
+  buttons.
+- **BACKGROUND** – per-theme brightness on a −100…100 % scale (100 % = white,
+  −100 % = black), hue and saturation for the page background; the slider is
+  initialised from each theme's background colour.
+- Every style value is stored per theme: switching themes loads that theme's
+  values and never carries sliders over. Presets contain only sound
+  parameters, never GUI style.
+- Double-click a slider to reset it to the theme default, hold Shift or the
+  right mouse button for fine adjustment, and the current value replaces the
+  slider title while dragging.
+
+GUI style and theme persist globally in
+`Documents\polyBraids\ui\gui-state.json`, independent of the DAW project.
 
 ## Installation
 
-1. Download `polyBraids-1.0.0-win64.zip` from the
+1. Download `polyBraids-1.0.2-win64.zip` from the
    [releases](https://github.com/studioBischof/polyBraids/releases) page.
 2. Unzip it and copy the `polyBraids.vst3` folder to
    `C:\Program Files\Common Files\VST3`.

@@ -12,6 +12,101 @@
 using namespace polytheme;
 using ScopeComponent = polyui::ScopeComponentT<MacroSixAudioProcessor>;
 
+namespace
+{
+// GUI style is global to the editor but stored per theme; presets must not
+// carry any of it.
+void removePerThemeStyleProperties(juce::ValueTree& state)
+{
+    for (int i = 0; i < 4; ++i)
+    {
+        const auto suffix = juce::String(i);
+        state.removeProperty("textBrightness" + suffix, nullptr);
+        state.removeProperty("textTint" + suffix, nullptr);
+        state.removeProperty("textSaturation" + suffix, nullptr);
+        state.removeProperty("backdropBrightness" + suffix, nullptr);
+        state.removeProperty("backdropTint" + suffix, nullptr);
+        state.removeProperty("backdropSaturation" + suffix, nullptr);
+    }
+
+    // Keys from before the settings were split per theme.
+    state.removeProperty("textBrightness", nullptr);
+    state.removeProperty("textTint", nullptr);
+    state.removeProperty("backdropBrightness", nullptr);
+    state.removeProperty("backdropTint", nullptr);
+}
+
+// Global GUI state, written next to settings.json. The format is shared with
+// polyPlaits: theme, value-label mode and the six style values per theme slot.
+void writeGuiState(const juce::File& file, const juce::ValueTree& state)
+{
+    juce::DynamicObject::Ptr root(new juce::DynamicObject());
+    root->setProperty("version", 1);
+    root->setProperty("theme", (int) state.getProperty("theme", 1));
+    root->setProperty("numbersMode", (int) state.getProperty("numbersMode", 1));
+
+    for (int i = 0; i < 4; ++i)
+    {
+        const auto suffix = juce::String(i);
+        const double defaultBackdrop =
+            200.0 * polytheme::paletteFor(i).background.getBrightness() - 100.0;
+
+        root->setProperty(
+            "textBrightness" + suffix,
+            (double) state.getProperty("textBrightness" + suffix, 100.0));
+        root->setProperty(
+            "textSaturation" + suffix,
+            (double) state.getProperty("textSaturation" + suffix, 45.0));
+        root->setProperty(
+            "textTint" + suffix,
+            (double) state.getProperty("textTint" + suffix, -1.0));
+        root->setProperty(
+            "backdropBrightness" + suffix,
+            (double) state.getProperty("backdropBrightness" + suffix,
+                                       defaultBackdrop));
+        root->setProperty(
+            "backdropSaturation" + suffix,
+            (double) state.getProperty("backdropSaturation" + suffix, 35.0));
+        root->setProperty(
+            "backdropTint" + suffix,
+            (double) state.getProperty("backdropTint" + suffix, -1.0));
+    }
+
+    file.getParentDirectory().createDirectory();
+    file.replaceWithText(juce::JSON::toString(juce::var(root.get()), false));
+}
+
+void readGuiState(const juce::File& file, juce::ValueTree& state)
+{
+    if (! file.existsAsFile())
+        return;
+
+    const auto parsed = juce::JSON::parse(file);
+
+    if (auto* obj = parsed.getDynamicObject())
+    {
+        auto take = [obj, &state](const juce::String& key)
+        {
+            if (obj->hasProperty(key))
+                state.setProperty(key, obj->getProperty(key), nullptr);
+        };
+
+        take("theme");
+        take("numbersMode");
+
+        for (int i = 0; i < 4; ++i)
+        {
+            const auto suffix = juce::String(i);
+            take("textBrightness" + suffix);
+            take("textSaturation" + suffix);
+            take("textTint" + suffix);
+            take("backdropBrightness" + suffix);
+            take("backdropSaturation" + suffix);
+            take("backdropTint" + suffix);
+        }
+    }
+}
+}
 
 MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
     : AudioProcessorEditor(&p), processor(p), fullscreenButton(*this)
@@ -29,6 +124,10 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
     if (auto* constrainer = getConstrainer())
         constrainer->setFixedAspectRatio(1220.0 / 676.0);
     setSize(1220, 676);
+
+    // The last chosen theme, value-label mode and per-theme colours are global
+    // (ui/gui-state.json), so they win over whatever the DAW project stored.
+    readGuiState(uiSectionFile("gui-state.json"), processor.apvts.state);
 
     numbersMode = juce::jlimit(
         0, 1, (int)processor.apvts.state.getProperty("numbersMode", 1));
@@ -1164,6 +1263,33 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
             "Surge Synth Team sst-filters & sst-basic-blocks - GPLv3",
             "Jatin Chowdhury - ChowTape / AnalogTapeModel - GPLv3" });
     settingsOverlay->onThemeSelected = [this](int index) { setTheme(index, true); };
+    settingsOverlay->onTextStyleChanged =
+        [this](float brightnessPercent, float saturationPercent,
+               float tintHue)
+        {
+            const auto themeSuffix = juce::String(currentTheme);
+            processor.apvts.state.setProperty(
+                "textBrightness" + themeSuffix, brightnessPercent, nullptr);
+            processor.apvts.state.setProperty(
+                "textSaturation" + themeSuffix, saturationPercent, nullptr);
+            processor.apvts.state.setProperty("textTint" + themeSuffix,
+                                              tintHue, nullptr);
+            setTheme(currentTheme, false);
+        };
+    settingsOverlay->onBackdropStyleChanged =
+        [this](float brightnessPercent, float saturationPercent, float tintHue)
+        {
+            const auto percent =
+                juce::jlimit(-100.0f, 100.0f, brightnessPercent);
+            const auto themeSuffix = juce::String(currentTheme);
+            processor.apvts.state.setProperty(
+                "backdropBrightness" + themeSuffix, percent, nullptr);
+            processor.apvts.state.setProperty(
+                "backdropSaturation" + themeSuffix, saturationPercent, nullptr);
+            processor.apvts.state.setProperty("backdropTint" + themeSuffix,
+                                              tintHue, nullptr);
+            setTheme(currentTheme, false);
+        };
     settingsOverlay->onNumbersModeSelected =
         [this](int mode) { setNumbersMode(mode, true); };
     settingsOverlay->onClose = [this]
@@ -1246,18 +1372,66 @@ MacroSixEditor::MacroSixEditor(MacroSixAudioProcessor& p)
 
 void MacroSixEditor::toggleTheme()
 {
-    setTheme((currentTheme + 1) % 3, true);
+    setTheme((currentTheme + 1) % polytheme::themeCount(), true);
 }
 
 void MacroSixEditor::setTheme(int index, bool saveToState)
 {
     currentTheme = polytheme::clampTheme(index);
+
+    // Each theme carries its own text/line/fill and background styling. A
+    // theme that has never been adjusted starts with the defaults (100%/Off);
+    // the background brightness starts at the brightness of its own palette
+    // background (Atari white = 100%).
+    const auto basePalette = polytheme::paletteFor(currentTheme);
+    const double baseValue = basePalette.background.getBrightness();
+    const double defaultBackdrop = 200.0 * baseValue - 100.0;
+
+    const auto themeKey = [this](const char* name)
+    {
+        return juce::String(name) + juce::String(currentTheme);
+    };
+
+    const double textPercent = (double) processor.apvts.state.getProperty(
+        themeKey("textBrightness"), 100.0);
+    const double textTint = (double) processor.apvts.state.getProperty(
+        themeKey("textTint"), -1.0);
+    const double textSat = (double) processor.apvts.state.getProperty(
+        themeKey("textSaturation"), 45.0);
+    const double backdropPercent = (double) processor.apvts.state.getProperty(
+        themeKey("backdropBrightness"), defaultBackdrop);
+    const double backdropTint = (double) processor.apvts.state.getProperty(
+        themeKey("backdropTint"), -1.0);
+    const double backdropSat = (double) processor.apvts.state.getProperty(
+        themeKey("backdropSaturation"), 35.0);
+
+    polytheme::textBrightness =
+        juce::jlimit(0.4f, 1.6f, (float) textPercent / 100.0f);
+    polytheme::textTintHue =
+        textTint < 0.0 ? -1.0f
+                       : juce::jlimit(0.0f, 360.0f, (float) textTint);
+    polytheme::textSaturation =
+        juce::jlimit(0.0f, 1.0f, (float) textSat / 100.0f);
+    polytheme::backdropBrightness =
+        (juce::jlimit(-100.0f, 100.0f, (float) backdropPercent) + 100.0f)
+        / 200.0f;
+    polytheme::backdropTintHue =
+        backdropTint < 0.0
+            ? -1.0f
+            : juce::jlimit(0.0f, 360.0f, (float) backdropTint);
+    polytheme::backdropSaturation =
+        juce::jlimit(0.0f, 1.0f, (float) backdropSat / 100.0f);
+
     polytheme::applyPalette(currentTheme);
 
     if (saveToState)
         processor.apvts.state.setProperty("theme", currentTheme, nullptr);
 
     applyTheme();
+
+    // Theme changes and style-slider edits both land here, so the global file
+    // is always up to date when the editor closes (last writer wins).
+    persistGuiState();
 }
 
 void MacroSixEditor::applyTheme()
@@ -1268,6 +1442,16 @@ void MacroSixEditor::applyTheme()
     {
         styleComponentForTheme(*settingsOverlay);
         settingsOverlay->setState(currentTheme, numbersMode);
+        settingsOverlay->setTextStyle(polytheme::textBrightness * 100.0f,
+                                      polytheme::textSaturation * 100.0f,
+                                      polytheme::textTintHue);
+        settingsOverlay->setBackdropStyle(
+            200.0f * polytheme::backdropBrightness - 100.0f,
+            200.0f * polytheme::paletteFor(currentTheme)
+                         .background.getBrightness()
+                - 100.0f,
+            polytheme::backdropSaturation * 100.0f,
+            polytheme::backdropTintHue);
         settingsOverlay->repaint();
     }
 
@@ -1346,6 +1530,13 @@ void MacroSixEditor::setNumbersMode(int mode, bool saveToState)
 
     if (settingsOverlay != nullptr)
         settingsOverlay->setState(currentTheme, numbersMode);
+
+    persistGuiState();
+}
+
+void MacroSixEditor::persistGuiState()
+{
+    writeGuiState(uiSectionFile("gui-state.json"), processor.apvts.state);
 }
 
 void MacroSixEditor::applyNumbersMode()
@@ -1611,6 +1802,7 @@ void MacroSixEditor::loadPresetFromFile(const juce::File& file)
 
     auto state = juce::ValueTree::fromXml(*xml);
     state.removeProperty("theme", nullptr);
+    removePerThemeStyleProperties(state);
     applyPresetLoad(file, state, currentTheme);
 }
 
@@ -1757,6 +1949,7 @@ void MacroSixEditor::loadPreset(const juce::File& file)
     // the current theme.
     const int theme = (int)processor.apvts.state.getProperty("theme", currentTheme);
     state.removeProperty("theme", nullptr);
+    removePerThemeStyleProperties(state);
     state.removeProperty("numbersMode", nullptr);
     state.removeProperty("seqPanel", nullptr);
     state.removeProperty("settingsOpen", nullptr);
@@ -1791,6 +1984,7 @@ void MacroSixEditor::writePreset(const juce::File& file)
     state.setProperty("preset", presetKey(file), nullptr);
     // Presets must not carry the theme; it is part of the plugin/DAW state.
     state.removeProperty("theme", nullptr);
+    removePerThemeStyleProperties(state);
     state.removeProperty("numbersMode", nullptr);
     state.removeProperty("seqPanel", nullptr);
     state.removeProperty("settingsOpen", nullptr);

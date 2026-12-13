@@ -4,7 +4,7 @@
   "description": "Startpunkt fuer die spaetere Einbindung einer Master-FX-Kette in polyBraids (Room -> Compressor -> Tape). Die Werte sind Planungs-Defaults: 'normalized' ist 0..1 (portabel, wird beim Einbau auf die konkreten Ranges gemappt), 'approx' ist der ungefaehre physikalische Wert zur Orientierung. Lizenz-Hinweis: polyBraids ist AGPLv3, daher sind alle Quellen (GPLv3/MIT) kompatibel.",
   "chain": [
     { "id": "room", "name": "Room (kurzer Raum)", "source": "Surge XT Reverb1 (sst-effects, GPLv3)", "target": "Seventh Heaven 'Studio B Close' @ ~30% Mix" },
-    { "id": "compressor", "name": "M/S Kompressor", "source": "Airwindows ButterComp2 (MIT) o.ae. sauberer Opto-Kompressor", "target": "Millennia TCL-2 '18 Stereo Vocal Widener' (M/S)" },
+    { "id": "compressor", "name": "M/S Kompressor", "source": "Eigenimplementierung, an BYOD/chowdsp_compressor angelehnt (nur Feedback, Soft-Knee); ButterComp2 war nur eine fruehe Idee und ist nicht die Basis", "target": "Millennia TCL-2 '18 Stereo Vocal Widener' (M/S)" },
     { "id": "tape", "name": "Tape-Saettigung (subtil)", "source": "ChowTapeModel (GPLv3) oder Airwindows ToTape6 (MIT)", "target": "Softube Tape, zahm, kaum hoerbar" }
   ],
 

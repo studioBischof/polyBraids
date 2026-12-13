@@ -76,6 +76,7 @@ Raster (0,5 dB) winzige Feinbewegungen nicht verschlucken.
 - **Nur Feedback-Topologie** (Feed-Forward entfernt): `detectorInput = x*fbGain`.
 - **Ballistische Hüllkurve** (Attack+Release geglättet, kein Instant-Attack), Soft-Knee 6 dB, Gain direkt.
 - Sidechain-HPF fix auf **20 Hz** (nur DC-/Subsonic-Schutz des Detektors, kein Regler mehr), Makeup getrennt Mid/Side, Enable-Fade (~20 ms) gegen Klicks.
+- **Referenz:** Die fruehere Planungsnotiz „Airwindows ButterComp2" (`docs/fx-chain.json`) ist ueberholt; die Umsetzung orientiert sich an BYOD/`chowdsp_compressor`. ButterComp2 ist weder eingebunden noch klangliches Vorbild – der Widener-Charakter kommt aus der M/S-Topologie.
 
 ## Tape
 

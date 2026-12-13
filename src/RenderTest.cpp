@@ -8,12 +8,167 @@
 #include <iostream>
 #include <vector>
 
+namespace
+{
+// The editor restores the global GUI style on construction. The checks and
+// snapshots below expect the state they set up themselves, so they start from
+// a clean gui-state.json.
+void clearGlobalGuiState()
+{
+    juce::File::getSpecialLocation(juce::File::userDocumentsDirectory)
+        .getChildFile("polyBraids")
+        .getChildFile("ui")
+        .getChildFile("gui-state.json")
+        .deleteFile();
+}
+}
+
 int main(int argc, char** argv)
 {
     juce::ScopedJuceInitialiser_GUI juceInit;
 
     constexpr double sampleRate = 48000.0;
     constexpr int blockSize = 512;
+
+    // Development helper: render one GUI theme to a PNG. Usage:
+    //   MacroSixRender --theme-snapshot out.png [themeIndex] [brightness]
+    //                  [tint] [showSettings] [backdropBrightness] [backdropTint]
+    //                  [textSaturation] [backdropSaturation]
+    if (argc > 1 && juce::String(argv[1]) == "--theme-snapshot")
+    {
+        const juce::String outName = argc > 2 ? argv[2] : "theme_snapshot.png";
+        const int theme = argc > 3 ? std::atoi(argv[3]) : 1;
+        const float brightness = argc > 4 ? (float) std::atof(argv[4]) : 100.0f;
+        const float tint = argc > 5 ? (float) std::atof(argv[5]) : -1.0f;
+        const bool showSettings = argc > 6 ? std::atoi(argv[6]) != 0 : false;
+        const float backdropBrightness =
+            argc > 7 ? (float) std::atof(argv[7]) : -999.0f;
+        const float backdropTint =
+            argc > 8 ? (float) std::atof(argv[8]) : -1.0f;
+        const float textSaturation =
+            argc > 9 ? (float) std::atof(argv[9]) : 45.0f;
+        const float backdropSaturation =
+            argc > 10 ? (float) std::atof(argv[10]) : 35.0f;
+
+        // Both objects are large enough to overflow the stack.
+        // The editor restores the global GUI state on construction; remove it
+        // so the snapshot renders exactly the values passed on the command
+        // line instead of the last style saved by a previous run.
+        clearGlobalGuiState();
+
+        auto processor = std::make_unique<MacroSixAudioProcessor>();
+        processor->apvts.state.setProperty("theme", theme, nullptr);
+        processor->apvts.state.setProperty(
+            "textBrightness" + juce::String(theme), brightness, nullptr);
+        processor->apvts.state.setProperty("textTint" + juce::String(theme),
+                                           tint, nullptr);
+        processor->apvts.state.setProperty(
+            "textSaturation" + juce::String(theme), textSaturation, nullptr);
+
+        if (backdropBrightness > -900.0f)
+            processor->apvts.state.setProperty(
+                "backdropBrightness" + juce::String(theme), backdropBrightness,
+                nullptr);
+
+        processor->apvts.state.setProperty(
+            "backdropTint" + juce::String(theme), backdropTint, nullptr);
+        processor->apvts.state.setProperty(
+            "backdropSaturation" + juce::String(theme), backdropSaturation,
+            nullptr);
+        processor->apvts.state.setProperty("settingsOpen", showSettings, nullptr);
+
+        auto editor = std::make_unique<MacroSixEditor>(*processor);
+        editor->setSize(1220, 676);
+        editor->setVisible(true);
+
+        const auto image =
+            editor->createComponentSnapshot(editor->getLocalBounds());
+        const auto outFile =
+            juce::File::getCurrentWorkingDirectory().getChildFile(outName);
+
+        // FileOutputStream appends instead of truncating on this JUCE version.
+        outFile.deleteFile();
+        juce::FileOutputStream stream(outFile);
+
+        if (stream.openedOk())
+            juce::PNGImageFormat().writeImageToStream(image, stream);
+
+        std::cout << "theme=" << theme
+                  << " activeTheme=" << polytheme::activeTheme
+                  << " textBrightness=" << polytheme::textBrightness
+                  << " textTint=" << polytheme::textTintHue
+                  << " textSaturation=" << polytheme::textSaturation
+                  << " backdropBrightness=" << polytheme::backdropBrightness
+                  << " backdropTint=" << polytheme::backdropTintHue
+                  << " backdropSaturation=" << polytheme::backdropSaturation
+                  << " -> " << outFile.getFullPathName() << "\n";
+        return 0;
+    }
+
+    // Development helper: open the settings overlay, start a style-slider drag
+    // and snapshot the result (value in the label, no dim wash).
+    if (argc > 1 && juce::String(argv[1]) == "--snapshot-style-drag")
+    {
+        const juce::String outName =
+            argc > 2 ? argv[2] : "style_drag.png";
+
+        clearGlobalGuiState();
+
+        auto processor = std::make_unique<MacroSixAudioProcessor>();
+        processor->apvts.state.setProperty("theme", 1, nullptr);
+        processor->apvts.state.setProperty("settingsOpen", true, nullptr);
+
+        auto editor = std::make_unique<MacroSixEditor>(*processor);
+        editor->setSize(1220, 676);
+        editor->setVisible(true);
+
+        GuiSettingsOverlay* overlay = nullptr;
+
+        for (auto* child : editor->getChildren())
+            if (auto* found = dynamic_cast<GuiSettingsOverlay*>(child))
+                overlay = found;
+
+        MacroSixSlider* styleSlider = nullptr;
+
+        if (overlay != nullptr)
+        {
+            std::function<MacroSixSlider*(juce::Component&)> findSlider =
+                [&](juce::Component& c) -> MacroSixSlider*
+            {
+                if (auto* slider = dynamic_cast<MacroSixSlider*>(&c))
+                    return slider;
+
+                for (auto* child : c.getChildren())
+                    if (auto* found = findSlider(*child))
+                        return found;
+
+                return nullptr;
+            };
+
+            styleSlider = findSlider(*overlay);
+        }
+
+        if (styleSlider != nullptr)
+        {
+            styleSlider->onDragStart();
+            styleSlider->setValue(77.0, juce::sendNotificationSync);
+        }
+
+        const auto image =
+            editor->createComponentSnapshot(editor->getLocalBounds());
+        const auto outFile =
+            juce::File::getCurrentWorkingDirectory().getChildFile(outName);
+
+        outFile.deleteFile();
+        juce::FileOutputStream stream(outFile);
+
+        if (stream.openedOk())
+            juce::PNGImageFormat().writeImageToStream(image, stream);
+
+        std::cout << "styleSlider=" << (styleSlider != nullptr)
+                  << " -> " << outFile.getFullPathName() << "\n";
+        return 0;
+    }
 
     const float cutoff = argc > 1 ? (float)std::atof(argv[1]) : 70.1f;
     const float resonance = argc > 2 ? (float)std::atof(argv[2]) : 0.425f;
@@ -342,6 +497,7 @@ int main(int argc, char** argv)
 
     if (argc > 1 && juce::String(argv[1]) == "--check-theme")
     {
+        clearGlobalGuiState();
         auto editor = std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());
         auto* macro = dynamic_cast<MacroSixEditor*>(editor.get());
 
@@ -366,6 +522,7 @@ int main(int argc, char** argv)
 
     if (argc > 1 && juce::String(argv[1]) == "--check-preset-theme")
     {
+        clearGlobalGuiState();
         auto editor =
             std::unique_ptr<juce::AudioProcessorEditor>(processor->createEditor());
         auto* macro = dynamic_cast<MacroSixEditor*>(editor.get());
@@ -392,6 +549,11 @@ int main(int argc, char** argv)
         auto presetXml = juce::XmlDocument::parse(tmp);
         std::cout << "presetHasTheme="
                   << (presetXml != nullptr && presetXml->hasAttribute("theme"))
+                  << "\n";
+        std::cout << "presetHasStyle="
+                  << (presetXml != nullptr
+                      && (presetXml->hasAttribute("textBrightness0")
+                          || presetXml->hasAttribute("textBrightness")))
                   << "\n";
 
         macro->toggleTheme(); // 2 -> 0

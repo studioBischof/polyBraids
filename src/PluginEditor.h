@@ -86,6 +86,10 @@ private:
     void applyTheme();
     void setNumbersMode(int mode, bool saveToState);
     void applyNumbersMode();
+    // Writes theme, value-label mode and the per-theme colour values to
+    // Documents\polyBraids\ui\gui-state.json so the look survives across DAW
+    // projects.
+    void persistGuiState();
 
     juce::File presetDirectory() const;
     juce::File selectedPresetFile() const;

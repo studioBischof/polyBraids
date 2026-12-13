@@ -1,5 +1,27 @@
 # Changelog
 
+## 1.0.2 - 2026-12-13
+
+### Interface
+
+- Per-theme GUI styling: **TEXT + LINES + FILLS** and **BACKGROUND** each have
+  brightness, tint (hue) and saturation and are stored separately for Atari,
+  inverse and dark. Switching themes loads that theme's values, nothing is
+  carried over; presets never contain GUI style.
+- Fills (knob bodies, combo and button fields, slider greys, knob highlight)
+  follow the text/line tint, saturation and brightness.
+- Background brightness uses an absolute -100..100 scale (100 % = white,
+  -100 % = black) and starts at the brightness of each theme's background
+  colour. Saturation defaults: 45 % for text/lines/fills, 35 % for the
+  background.
+- Settings sliders show their value in place of the title while dragging, the
+  dim overlay is removed during adjustment, double-click resets to the theme
+  default, and Shift or the right mouse button enables fine adjustment.
+- The mod-matrix add-slot marker, inactive slot bars, level meter, toggle
+  handles and sequencer step indicators follow the tint.
+- GUI style and theme persist globally in
+  `Documents\polyBraids\ui\gui-state.json`, independent of the DAW project.
+
 ## 1.0.1 - 2026-12-13
 
 ### Interface

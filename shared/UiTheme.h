@@ -48,6 +48,9 @@ public:
 
     juce::String getTextFromValue(double value) override
     {
+        if (textFromValueFunction != nullptr)
+            return textFromValueFunction(value);
+
         auto withSuffix = [this](juce::String text)
         {
             return valueSuffix.isEmpty() ? text : text + valueSuffix;
@@ -90,6 +93,9 @@ public:
 
     double getValueFromText(const juce::String& text) override
     {
+        if (valueFromTextFunction != nullptr)
+            return valueFromTextFunction(text);
+
         if (!valueLabels.isEmpty())
         {
             const int index = valueLabels.indexOf(text.trim(), true);
@@ -118,7 +124,7 @@ public:
         juce::Slider::mouseDown(e);
 
         dragActive = true;
-        fineDrag = e.mods.isShiftDown();
+        fineDrag = e.mods.isShiftDown() || e.mods.isPopupMenu();
         dragValue = getValue();
         dragMouse = e.getPosition();
     }
@@ -131,10 +137,10 @@ public:
             return;
         }
 
-        const bool shiftNow = e.mods.isShiftDown();
+        const bool shiftNow = e.mods.isShiftDown() || e.mods.isPopupMenu();
 
-        // Rebase when Shift is pressed or released during the drag so the
-        // value does not jump.
+        // Rebase when Shift or the right button is pressed or released during
+        // the drag so the value does not jump.
         if (shiftNow != fineDrag)
         {
             fineDrag = shiftNow;
@@ -278,10 +284,73 @@ inline juce::Colour accent { 0xff6fd6c0 };
 inline juce::Colour outline { 0xff3a3f4a };
 inline int activeTheme = 0;
 inline bool atariLook = false;
+// Optional global styling of fonts and lines. Brightness is a factor around
+// 1.0; a tint hue below zero keeps the palette's own colours. Saturation
+// 0..1 controls how strongly the tint colour is applied (0 = neutral/grey for
+// colours that already had a hue).
+inline float textBrightness = 1.0f;
+inline float textTintHue = -1.0f;
+inline float textSaturation = 0.45f;
+// Styling for the page background and its fills. The brightness is the
+// target HSB value: 1 = white (Atari), 0 = black. The sliders show it on a
+// -100..100 scale; 0 is half brightness.
+inline float backdropBrightness = 1.0f;
+inline float backdropBaseValue = 1.0f;
+inline float backdropTintHue = -1.0f;
+inline float backdropSaturation = 0.35f;
+
+// Applies the font/line tint and brightness to a palette colour. Hue and
+// saturation are changed, the value is kept so dark lines stay dark. Pure
+// black (Atari text/outlines) is lifted to a dark tint instead of staying
+// black, so the colour is visible there too.
+inline juce::Colour stylizeTextColour(juce::Colour colour)
+{
+    if (textTintHue >= 0.0f)
+    {
+        const auto saturation = juce::jlimit(0.0f, 1.0f, textSaturation);
+        float value = colour.getBrightness();
+
+        if (saturation > 0.0f && value < 0.06f)
+            value = 0.45f;
+
+        colour = juce::Colour::fromHSV(
+            juce::jlimit(0.0f, 1.0f, textTintHue / 360.0f), saturation,
+            value, colour.getAlpha());
+    }
+
+    return colour.withMultipliedBrightness(
+        juce::jlimit(0.4f, 1.6f, textBrightness));
+}
+
+// Applies only the background tint (hue/saturation); the value is handled
+// separately so the brightness control can set an absolute background value.
+inline juce::Colour stylizeBackdropTint(juce::Colour colour)
+{
+    if (backdropTintHue >= 0.0f)
+        colour = juce::Colour::fromHSV(
+            juce::jlimit(0.0f, 1.0f, backdropTintHue / 360.0f),
+            juce::jlimit(0.0f, 1.0f, backdropSaturation),
+            colour.getBrightness(), colour.getAlpha());
+
+    return colour;
+}
+
+inline juce::Colour setBackdropValue(juce::Colour colour, float value)
+{
+    return juce::Colour::fromHSV(colour.getHue(), colour.getSaturation(),
+                                 juce::jlimit(0.0f, 1.0f, value),
+                                 colour.getAlpha());
+}
+
+// Number of selectable themes: Atari (light), inverse and dark.
+inline int themeCount()
+{
+    return 3;
+}
 
 inline int clampTheme(int index)
 {
-    return juce::jlimit(0, 2, index);
+    return juce::jlimit(0, themeCount() - 1, index);
 }
 
 inline Palette paletteFor(int index)
@@ -311,15 +380,22 @@ inline Palette paletteFor(int index)
 
 inline void applyPalette(int index)
 {
-    const auto p = paletteFor(index);
-    background = p.background;
-    panel = p.panel;
-    control = p.control;
-    text = p.text;
-    dimText = p.dimText;
-    accent = p.accent;
-    outline = p.outline;
-    activeTheme = clampTheme(index);
+    const int selected = clampTheme(index);
+    const auto p = paletteFor(selected);
+    const float baseValue = juce::jmax(0.001f, p.background.getBrightness());
+    const float targetValue = juce::jlimit(0.0f, 1.0f, backdropBrightness);
+    backdropBaseValue = baseValue;
+    background = setBackdropValue(stylizeBackdropTint(p.background),
+                                  targetValue);
+    // Fills belong to the text/line styling: knobs, combos and buttons share
+    // the font/line tint and brightness so they do not stay at a fixed grey.
+    panel = stylizeTextColour(p.panel);
+    control = stylizeTextColour(p.control);
+    text = stylizeTextColour(p.text);
+    dimText = stylizeTextColour(p.dimText);
+    accent = stylizeTextColour(p.accent);
+    outline = stylizeTextColour(p.outline);
+    activeTheme = selected;
     atariLook = activeTheme != 0;
 }
 
@@ -427,11 +503,11 @@ public:
 
         if (highlighted)
         {
-            const auto highlightFill =
+            const auto highlightFill = stylizeTextColour(
                 activeTheme == 1
                     ? juce::Colour(0xffe4e4e4)
                     : (activeTheme == 2 ? juce::Colour(0xff4a4a4a)
-                                        : juce::Colour(0xff363b44));
+                                        : juce::Colour(0xff363b44)));
             g.setColour(highlightFill);
         }
         else
@@ -541,20 +617,23 @@ public:
         const auto trackColour =
             activeTheme == 0
                 ? slider.findColour(juce::Slider::backgroundColourId)
-                : (activeTheme == 1 ? juce::Colour(0xffe4e4e4)
-                                    : juce::Colour(0xff3a3a3a));
+                : (activeTheme == 1
+                       ? stylizeTextColour(juce::Colour(0xffe4e4e4))
+                       : stylizeTextColour(juce::Colour(0xff3a3a3a)));
         const auto fillColour =
             activeTheme == 0
                 ? slider.findColour(juce::Slider::trackColourId)
-                : (activeTheme == 1 ? juce::Colour(0xffb3b3b3)
-                                    : juce::Colour(0xffececec));
+                : (activeTheme == 1
+                       ? stylizeTextColour(juce::Colour(0xffb3b3b3))
+                       : stylizeTextColour(juce::Colour(0xffececec)));
         // Inverse theme: the thumb sits slightly above the background instead
         // of being a hard black block.
         const auto thumbColour =
             activeTheme == 0
                 ? slider.findColour(juce::Slider::thumbColourId)
-                : (activeTheme == 1 ? juce::Colour(0xffffffff)
-                                    : juce::Colour(0xff4a4a4a));
+                : (activeTheme == 1
+                       ? stylizeTextColour(juce::Colour(0xffffffff))
+                       : stylizeTextColour(juce::Colour(0xff4a4a4a)));
 
         bool showMarker = false;
         bool fillFromMarker = false;
@@ -562,7 +641,7 @@ public:
         float macroThumbWidth = 11.0f;
         const auto markerColour =
             activeTheme == 2
-                ? juce::Colour(0xff9a9a9a)
+                ? stylizeTextColour(juce::Colour(0xff9a9a9a))
                 : slider.findColour(juce::Slider::textBoxTextColourId)
                       .withAlpha(0.8f);
 
